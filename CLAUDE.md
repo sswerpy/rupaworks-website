@@ -8,11 +8,15 @@ RupaWorks is a youth-run art-education NPO in Bandung, Indonesia. This repo buil
 
 ## Tech Stack (do not deviate without asking)
 
-- Next.js 14+, App Router, TypeScript
-- Tailwind CSS — custom theme, CSS variables for all brand colors (never hardcode hex inside components)
-- Framer Motion for all animation
+Scaffolded with `create-next-app@latest` — actual installed versions:
+
+- Next.js 16 (App Router, Turbopack), React 19, TypeScript
+- Tailwind CSS v4 — theme is CSS-based: brand tokens live in `@theme` in `app/globals.css` (there is no `tailwind.config.ts`). Never hardcode hex inside components.
+- Framer Motion (`framer-motion`) for all animation
 - Lucide React for icons
 - Deploy target: Vercel
+
+> Note: `AGENTS.md` (auto-written by `next dev`) warns that Next 16 has breaking changes vs. older docs — bundled docs are in `node_modules/next/dist/docs/`.
 
 ## Design Tokens
 
@@ -24,7 +28,7 @@ RupaWorks is a youth-run art-education NPO in Bandung, Indonesia. This repo buil
 --color-text-light: #e8f2d8;
 ```
 
-Define these once in `globals.css` / `tailwind.config.ts` and reference them everywhere. Never introduce a new ad-hoc color without adding it here first.
+Defined once in the `@theme` block of `app/globals.css` (as `--color-navy`, `--color-lime`, `--color-orange`, `--color-sky`, `--color-cream`, plus navy tints). Reference them everywhere via Tailwind utilities (`bg-navy`, `text-lime`, …). Never introduce a new ad-hoc color without adding it to `@theme` first.
 
 **Typography:** Display font must be rounded/characterful (matches the bubbly logo wordmark) — explicitly avoid Inter, Roboto, Arial, or system-ui as the heading font. Body font should be clean and highly legible, 16px minimum base size.
 
@@ -60,9 +64,27 @@ Full spec (what to build, what to explicitly skip, and why): `docs/ANIMATION-SPE
 ## Commands
 
 ```bash
-npm run dev        # local dev server
+npm run dev         # local dev server (http://localhost:3000)
 npm run build       # production build (run before every deploy)
-npm run lint         # lint check
+npm run start       # serve the production build
+npm run lint        # eslint
+npm run typecheck   # tsc --noEmit
 ```
 
-(Adjust the above once `package.json` scripts are finalized — keep this section in sync with reality.)
+## Project Structure
+
+```
+app/
+  layout.tsx          root layout — fonts (Baloo 2 / Figtree / JetBrains Mono), metadata
+  globals.css         Tailwind import + @theme tokens + grain overlay + reduced-motion
+  page.tsx            composes the single-page scroll
+components/
+  brand/              logo, starburst, scribble (decorative SVG)
+  sections/           hero, past-events, team, resources, contact
+  scroll-progress.tsx  fixed top progress bar (client)
+  reveal.tsx           whileInView stagger wrapper (client)
+  section-heading.tsx  shared heading + starburst trio
+  site-header.tsx / site-footer.tsx
+lib/
+  content.ts          all copy + typed data (events, members, resources) — from docs/CONTENT.md
+```
