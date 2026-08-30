@@ -14,6 +14,7 @@ See `CLAUDE.md` for conventions and design tokens.
 |---|---|
 | `CLAUDE.md` | Project context, tech stack, design tokens, code + workflow conventions |
 | `docs/ROADMAP.md` | Step-by-step build plan, every task tagged **[You]** / **[Claude]** / **[Done]** |
+| `docs/ASSETS-NEEDED.md` | Checklist of brand assets + photos to upload to match the reference |
 | `docs/PRD.md` | Product requirements, scope, milestones, open questions |
 | `docs/CONTENT.md` | All real copy (hero, events, team bios, resource links) — source for data files |
 | `docs/ANIMATION-SPEC.md` | Scroll/motion direction — what to build, what to skip |
