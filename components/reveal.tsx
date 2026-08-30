@@ -1,84 +1,66 @@
-"use client";
-
-import { motion, useReducedMotion, type Variants } from "framer-motion";
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 
 /**
  * Staggered section-entrance reveal (ANIMATION-SPEC §2).
- * whileInView + once:true so it never re-triggers on scroll-back.
- * Under reduced motion it becomes an instant opacity swap.
+ *
+ * Deliberately pure CSS, and deliberately not scroll-triggered.
+ *
+ * This wrapper holds the site's actual content — every event card, team member
+ * and resource link sits inside one — so the cost of the reveal failing is a
+ * blank page, not a missed animation. A JS scroll or observer trigger has to
+ * hide the content first and then be relied upon to un-hide it; anything that
+ * stops that trigger firing (a hydration error, a frame callback that never
+ * runs, JS disabled outright) leaves the page permanently empty.
+ *
+ * A CSS keyframe with `animation-fill-mode: backwards` inverts that: content is
+ * visible by default and the animation is purely additive, so the worst case is
+ * that the entrance doesn't play. Each section is also its own route now, so it
+ * starts near the top of its page — a mount-time entrance reads much the same
+ * as the scroll-triggered one did on the old single-page scroll.
+ *
+ * Reduced motion is handled globally in app/globals.css.
  */
-
-const container = (stagger: number): Variants => ({
-  hidden: {},
-  show: {
-    transition: { staggerChildren: stagger, delayChildren: 0.05 },
-  },
-});
-
-const item: Variants = {
-  hidden: { opacity: 0, y: 16 },
-  show: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.4, ease: "easeOut" },
-  },
-};
-
-const itemReduced: Variants = {
-  hidden: { opacity: 0 },
-  show: { opacity: 1, transition: { duration: 0.001 } },
-};
 
 export function Reveal({
   children,
-  className,
+  className = "",
   stagger = 0.08,
 }: {
   children: ReactNode;
   className?: string;
+  /** Seconds between each child's entrance. */
   stagger?: number;
 }) {
-  const reduce = useReducedMotion();
   return (
-    <motion.div
-      className={className}
-      variants={container(reduce ? 0 : stagger)}
-      initial="hidden"
-      whileInView="show"
-      viewport={{ once: true, amount: 0.2 }}
+    <div
+      className={`reveal ${className}`}
+      style={
+        {
+          "--reveal-stagger": `${Math.round(stagger * 1000)}ms`,
+        } as CSSProperties
+      }
     >
       {children}
-    </motion.div>
+    </div>
   );
 }
 
 export function RevealItem({
   children,
-  className,
+  className = "",
 }: {
   children: ReactNode;
   className?: string;
 }) {
-  const reduce = useReducedMotion();
-  return (
-    <motion.div className={className} variants={reduce ? itemReduced : item}>
-      {children}
-    </motion.div>
-  );
+  return <div className={className}>{children}</div>;
 }
 
 export function RevealListItem({
   children,
-  className,
+  className = "",
 }: {
   children: ReactNode;
   className?: string;
 }) {
-  const reduce = useReducedMotion();
-  return (
-    <motion.li className={className} variants={reduce ? itemReduced : item}>
-      {children}
-    </motion.li>
-  );
+  return <li className={className}>{children}</li>;
 }

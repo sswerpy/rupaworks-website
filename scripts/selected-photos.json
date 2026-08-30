@@ -1,0 +1,30 @@
+{
+  "_comment": [
+    "Curated photo selection: which original in `rupaworks assets/` fills each",
+    "slot on the site. Paths are relative to that folder.",
+    "",
+    "Chosen from 495 supplied photos by scoring every one for sharpness,",
+    "exposure and aspect, then reviewing the top candidates per workshop by eye",
+    "and picking the frame that best matches that workshop's description in",
+    "docs/CONTENT.md.",
+    "",
+    "`scripts/import-assets.mjs` reads this first and falls back to filename",
+    "matching for anything not listed. To change a pick, edit the path here and",
+    "re-run `npm run assets:import`.",
+    "",
+    "sarijadi179-i is absent on purpose: the `Feb. 4` folder contains a single",
+    "video and no photographs, so that card keeps its reference-screenshot crop."
+  ],
+
+  "hero-workshop": "SRMP 2025 Oct. 1-20260830T013145Z-1-001/Oct. 1/20251001_151639.jpg",
+
+  "srmp11-i": "SRMP 2025 Oct. 1-20260830T013145Z-1-001/Oct. 1/20251001_152919.jpg",
+  "srmp11-ii": "SRMP 2025 Nov. 15-20260830T013812Z-1-001/Nov. 15/20251115_095452.jpg",
+  "srmp11-iii": "SRMP 2025 Nov. 19-20260830T013810Z-1-001/Nov. 19/20251119_155113.jpg",
+
+  "sarijadi179-ii": "SDN SARIJADI 2026 Feb. 18-20260830T013808Z-1-001/Feb. 18/20260218_164818.jpg",
+  "sarijadi179-iii": "SDN SARIJADI 2026 Mar. 11-20260830T013145Z-1-001/Mar. 11/20260311_160658.jpg",
+  "sarijadi179-iv": "SDN SARIJADI 2026 Apr. 7-20260830T013723Z-1-001/Apr. 7/20260407_141028.jpg",
+
+  "resources-workshop": "SDN SARIJADI 2026 Apr. 7-20260830T013723Z-1-001/Apr. 7/IMG_0648.JPG"
+}

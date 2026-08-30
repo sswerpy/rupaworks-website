@@ -55,7 +55,7 @@ export const hero = {
   scrollCue: "learn more about our initiative",
   image: "/photos/hero-workshop.webp",
   imageAlt:
-    "RupaWorks mentors guiding students through a drawing exercise at a classroom workshop.",
+    "Students seated at desks in a school art room during a RupaWorks workshop, artwork pinned to the wall behind them.",
 };
 
 /* ------------------------------------------------------------------ */
@@ -84,7 +84,7 @@ export const events: RupaEvent[] = [
     category: "workshops",
     image: "/photos/srmp11-i.webp",
     imageAlt:
-      "Students seated around a long table sketching on paper while a RupaWorks mentor leans in to help.",
+      "Two RupaWorks mentors leaning over a table to help students with their drawings.",
   },
   {
     id: "srmp11-ii",
@@ -96,7 +96,7 @@ export const events: RupaEvent[] = [
     category: "workshops",
     image: "/photos/srmp11-ii.webp",
     imageAlt:
-      "A large group of SRMP 11 students and the RupaWorks team posing together in a school hall.",
+      "A RupaWorks mentor drawing alongside students, printed reference images spread across the table.",
   },
   {
     id: "srmp11-iii",
@@ -108,7 +108,7 @@ export const events: RupaEvent[] = [
     category: "workshops",
     image: "/photos/srmp11-iii.webp",
     imageAlt:
-      "Students in school uniform drawing together at a shared table, one pointing at a classmate's sketch.",
+      "Students gathered around a table covered in their character drawings, talking through each other's work.",
   },
   {
     id: "sarijadi179-i",
@@ -132,7 +132,7 @@ export const events: RupaEvent[] = [
     category: "workshops",
     image: "/photos/sarijadi179-ii.webp",
     imageAlt:
-      "A RupaWorks mentor leaning over a table to guide young students drawing on paper and a tablet.",
+      "A student colouring in a character drawing beside a printed colour wheel and a row of marker pens.",
   },
   {
     id: "sarijadi179-iii",
@@ -144,7 +144,7 @@ export const events: RupaEvent[] = [
     category: "workshops",
     image: "/photos/sarijadi179-iii.webp",
     imageAlt:
-      "A mentor and two smiling young students working together over a tablet and a painted sheet of paper.",
+      "Two students filling a large sheet with blue silhouette drawings of imagined creatures.",
   },
   {
     id: "sarijadi179-iv",
@@ -156,7 +156,7 @@ export const events: RupaEvent[] = [
     category: "workshops",
     image: "/photos/sarijadi179-iv.webp",
     imageAlt:
-      "Four students drawing at a table stacked with art supplies, finished paintings pinned on the wall behind them.",
+      "Young students and mentors around a table of finished, brightly coloured character drawings.",
   },
 ];
 
@@ -219,7 +219,7 @@ export const resources = {
     "As part of our commitment to making art more accessible for everyone, we've compiled useful art education sources, as well as our own!",
   image: "/photos/resources-workshop.webp",
   imageAlt:
-    "RupaWorks members sitting with students around a table spread with reference images and drawings.",
+    "RupaWorks members and students working through printed reference images and a colour wheel at a shared table.",
 };
 
 export const resourceLinks: Resource[] = [

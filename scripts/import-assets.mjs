@@ -21,10 +21,11 @@
  */
 
 import sharp from "sharp";
-import { readdir, mkdir } from "node:fs/promises";
+import { readdir, mkdir, readFile } from "node:fs/promises";
 import { join, extname, basename } from "node:path";
 
 const SRC = "rupaworks assets";
+const MANIFEST = "scripts/selected-photos.json";
 const OUT = "public/photos";
 const EXT = new Set([".jpg", ".jpeg", ".png", ".webp", ".avif", ".tif", ".tiff"]);
 
@@ -69,9 +70,25 @@ async function walk(dir) {
   return out;
 }
 
+/**
+ * The curated slot -> source-file map. Takes priority over filename matching,
+ * so a deliberate pick is never overridden by a same-named file turning up.
+ */
+async function loadManifest() {
+  try {
+    const raw = JSON.parse(await readFile(MANIFEST, "utf8"));
+    return Object.fromEntries(
+      Object.entries(raw).filter(([k]) => !k.startsWith("_")),
+    );
+  } catch {
+    return {};
+  }
+}
+
 async function main() {
   await mkdir(OUT, { recursive: true });
   const files = await walk(SRC);
+  const manifest = await loadManifest();
 
   if (!files.length) {
     console.log(
@@ -87,10 +104,20 @@ async function main() {
   const filled = [];
 
   for (const slot of SLOTS) {
-    const keys = [normalize(slot.name), ...slot.aliases.map(normalize)];
-    const match = files.find(
-      (f) => !used.has(f) && keys.includes(normalize(basename(f, extname(f)))),
-    );
+    let match;
+    if (manifest[slot.name]) {
+      const wanted = join(SRC, manifest[slot.name]);
+      match = files.find((f) => f === wanted);
+      if (!match) {
+        console.log(`  ! ${slot.name}: manifest points at a missing file — ${manifest[slot.name]}`);
+        continue;
+      }
+    } else {
+      const keys = [normalize(slot.name), ...slot.aliases.map(normalize)];
+      match = files.find(
+        (f) => !used.has(f) && keys.includes(normalize(basename(f, extname(f)))),
+      );
+    }
     if (!match) continue;
     used.add(match);
 
@@ -110,7 +137,11 @@ async function main() {
   }
 
   const missing = SLOTS.filter((s) => !filled.includes(s.name)).map((s) => s.name);
-  const unmatched = files.filter((f) => !used.has(f));
+  // Only surface stray files when nothing was curated — with a manifest in
+  // play, hundreds of unpicked originals is the normal case, not a problem.
+  const unmatched = Object.keys(manifest).length
+    ? []
+    : files.filter((f) => !used.has(f));
 
   if (missing.length) {
     console.log(

@@ -46,3 +46,6 @@ next-env.d.ts
 
 # alternate build dir (see next.config.ts)
 /.next-build/
+
+# scratch/working files from asset-generation scripts
+/scripts/_*

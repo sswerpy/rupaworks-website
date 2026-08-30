@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { Starburst } from "@/components/brand/starburst";
-import { ScribbleLoop } from "@/components/brand/scribble";
+import { ScribbleTangle } from "@/components/brand/scribble";
 
 /**
  * Wrapper for every non-home route: clears the fixed header, carries the
@@ -13,7 +13,10 @@ export function PageShell({ children }: { children: ReactNode }) {
   return (
     <div className="relative overflow-hidden pt-20">
       <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-        <ScribbleLoop className="absolute -right-24 top-4 w-96 text-sky/15" />
+        <ScribbleTangle
+          variant={2}
+          className="absolute -right-32 -top-10 size-[30rem] opacity-20"
+        />
         <Starburst className="absolute -left-8 top-64 size-24 text-orange/30" />
         <Starburst className="absolute right-[6%] bottom-40 size-20 text-lime/20" />
       </div>

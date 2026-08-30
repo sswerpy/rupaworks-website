@@ -3,7 +3,6 @@
 import { useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowDown } from "lucide-react";
 import {
   motion,
   useScroll,
@@ -13,7 +12,11 @@ import {
 import { hero } from "@/lib/content";
 import { Logo } from "@/components/brand/logo";
 import { Starburst } from "@/components/brand/starburst";
-import { ScribbleLoop, ScribbleWave } from "@/components/brand/scribble";
+import {
+  ScribbleTangle,
+  BrushStar,
+  ArrowDoodle,
+} from "@/components/brand/scribble";
 
 /**
  * Landing hero: full-bleed workshop photo, logo lockup, tagline, scroll cue.
@@ -51,11 +54,11 @@ export function Hero() {
           carry the contrast, not just the mood. */}
       <div
         aria-hidden="true"
-        className="absolute inset-0 bg-navy/80 mix-blend-multiply"
+        className="absolute inset-0 bg-navy/55 mix-blend-multiply"
       />
       <div
         aria-hidden="true"
-        className="absolute inset-0 bg-gradient-to-b from-navy/70 via-navy/40 to-navy"
+        className="absolute inset-0 bg-gradient-to-b from-navy/65 via-navy/30 to-navy"
       />
 
       {/* Parallax layer 1 — background, slow */}
@@ -64,9 +67,18 @@ export function Hero() {
         style={reduce ? undefined : { y: slow }}
         className="pointer-events-none absolute inset-0"
       >
-        <ScribbleWave className="absolute inset-x-0 top-10 h-24 w-full text-sky/40" />
-        <ScribbleLoop className="absolute -left-16 top-1/3 w-72 text-sky/25" />
-        <ScribbleLoop className="absolute -right-20 bottom-10 w-80 rotate-45 text-sky/20" />
+        <ScribbleTangle
+          variant={1}
+          className="absolute -left-24 -top-16 size-[28rem] opacity-40"
+        />
+        <ScribbleTangle
+          variant={2}
+          className="absolute -right-28 top-1/4 size-[32rem] opacity-30"
+        />
+        <ScribbleTangle
+          variant={3}
+          className="absolute -bottom-24 left-1/3 size-[26rem] opacity-25"
+        />
       </motion.div>
 
       {/* Parallax layer 2 — foreground accents, faster and opposed */}
@@ -75,9 +87,12 @@ export function Hero() {
         style={reduce ? undefined : { y: fast }}
         className="pointer-events-none absolute inset-0"
       >
-        <Starburst className="absolute left-[6%] top-1/2 size-28 text-lime/80" />
-        <Starburst className="absolute right-[8%] top-[22%] size-16 text-lime/70" />
-        <Starburst className="absolute right-[14%] bottom-[16%] size-24 text-lime/60" />
+        {/* Matches the reference layout: a big lime burst either side, with the
+            small scratchy brush mark tucked into the lower left. */}
+        <Starburst className="absolute -left-10 top-[38%] size-64 text-lime/90 sm:size-80" />
+        <Starburst className="absolute right-[6%] top-[18%] size-20 text-lime/80" />
+        <Starburst className="absolute right-[14%] bottom-[16%] size-28 text-lime/70" />
+        <BrushStar className="absolute bottom-[14%] left-[12%] size-24 opacity-80" />
       </motion.div>
 
       <div className="relative mx-auto flex w-full max-w-4xl flex-col items-center gap-8 text-center">
@@ -93,9 +108,9 @@ export function Hero() {
         >
           <span
             aria-hidden="true"
-            className="grid size-8 place-items-center rounded-full bg-cream/10"
+            className="grid size-10 place-items-center rounded-full bg-cream/10"
           >
-            <ArrowDown className="size-4 motion-safe:animate-bounce" />
+            <ArrowDoodle className="size-7 motion-safe:animate-bounce" />
           </span>
           {hero.scrollCue}
         </Link>

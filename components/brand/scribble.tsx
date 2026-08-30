@@ -1,41 +1,60 @@
 /**
- * Loose hand-drawn scribble line art used as a decorative background layer.
- * Purely ornamental — always aria-hidden. Parallax wiring comes in a later phase.
+ * Loose ballpoint scribble tangles, taken from the real RupaWorks artwork in
+ * `rupaworks assets/RW assets.pdf`.
+ *
+ * Each tangle is ~1,750 bezier points, so they live in `public/doodles/` rather
+ * than being inlined — 60kB of path data has no business in the JS bundle for
+ * pure decoration. They are drawn as a CSS background so there is no <img> to
+ * announce, no request waterfall in the markup, and no layout shift; brand blue
+ * is baked into the file, so tint them with an `opacity-*` class rather than
+ * `text-*`.
+ *
+ * The source shapes are square, so give them a square-ish box.
  */
 
-export function ScribbleLoop({ className = "" }: { className?: string }) {
+const TANGLES = {
+  1: "/doodles/scribble-1.svg",
+  2: "/doodles/scribble-2.svg",
+  3: "/doodles/scribble-3.svg",
+} as const;
+
+export function ScribbleTangle({
+  variant = 1,
+  className = "",
+}: {
+  variant?: keyof typeof TANGLES;
+  className?: string;
+}) {
   return (
-    <svg
-      viewBox="0 0 400 200"
-      fill="none"
+    <div
       aria-hidden="true"
-      className={className}
-    >
-      <path
-        d="M40 120C10 70 60 20 120 40c50 17 40 90 0 96-46 7-70-40-40-78 26-33 92-45 150-20 44 19 60 70 30 96-24 21-70 14-84-16"
-        stroke="currentColor"
-        strokeWidth="3"
-        strokeLinecap="round"
-      />
-    </svg>
+      className={`bg-contain bg-center bg-no-repeat ${className}`}
+      style={{ backgroundImage: `url(${TANGLES[variant]})` }}
+    />
   );
 }
 
-export function ScribbleWave({ className = "" }: { className?: string }) {
+/**
+ * The rough lime brush asterisk — heavier and more painterly than the vector
+ * starburst, used where the reference has a big hand-painted mark.
+ */
+export function BrushStar({ className = "" }: { className?: string }) {
   return (
-    <svg
-      viewBox="0 0 1200 60"
-      preserveAspectRatio="none"
-      fill="none"
+    <div
       aria-hidden="true"
-      className={className}
-    >
-      <path
-        d="M0 32C50 8 100 8 150 30s100 24 150 2 100-28 150-6 100 24 150 2 100-28 150-6 100 24 150 2 100-28 150-6"
-        stroke="currentColor"
-        strokeWidth="3"
-        strokeLinecap="round"
-      />
-    </svg>
+      className={`bg-contain bg-center bg-no-repeat ${className}`}
+      style={{ backgroundImage: "url(/doodles/brush-star.svg)" }}
+    />
+  );
+}
+
+/** Hand-drawn down arrow from the original scroll cue. */
+export function ArrowDoodle({ className = "" }: { className?: string }) {
+  return (
+    <div
+      aria-hidden="true"
+      className={`bg-contain bg-center bg-no-repeat ${className}`}
+      style={{ backgroundImage: "url(/doodles/arrow-down.svg)" }}
+    />
   );
 }
