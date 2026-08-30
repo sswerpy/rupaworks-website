@@ -18,7 +18,7 @@ RupaWorks is a Bandung, Indonesia highschool student collective ("inspiring crea
 ## 3. Non-Goals (out of scope for v1)
 
 - No CMS/admin panel — content is hardcoded/data-file-driven for now; a CMS can be a v2 consideration if the events list grows large
-- No backend, database, or user accounts
+- No database and no user accounts. Server-side code is limited to a single Server Action that relays the contact form to an email provider — there is nothing to persist and nothing to log in to.
 - No e-commerce or donation processing (a "donate" link/CTA to an external platform is fine if requested later, but no in-house payment handling)
 - No multi-language support (English content only, per source material)
 
@@ -39,13 +39,13 @@ RupaWorks is a Bandung, Indonesia highschool student collective ("inspiring crea
 
 ## 6. Scope — Sections (v1 / MVP)
 
-| Section | Status | Notes |
-|---|---|---|
-| Hero | Content ready | See `CONTENT.md` §1 |
-| Past Events | Partially ready | Workshops content ready; Fundraisers & Artist Spotlight are placeholder categories pending more material |
-| Our Team | Content ready | 4 members confirmed |
-| Art Resources | Content ready | 6 curated external links |
-| Contact | **Not yet defined** | Needs Alwin's input — see Open Questions |
+| Section | Route | Status | Notes |
+|---|---|---|---|
+| Hero | `/` | Content ready | See `CONTENT.md` §1 |
+| Past Events | `/events` | Partially ready | Workshops content ready; Fundraisers & Artist Spotlight are placeholder categories pending more material |
+| Our Team | `/team` | Content ready | 4 members confirmed |
+| Art Resources | `/resources` | Content ready | 6 curated external links |
+| Contact | `/contact` | **Partially defined** | Form + email built; final address pending Alwin — see Open Questions |
 
 ## 7. Functional Requirements
 
@@ -53,9 +53,19 @@ RupaWorks is a Bandung, Indonesia highschool student collective ("inspiring crea
 2. **Past Events section** with three functional filters (Workshops / Fundraisers / Artist Spotlight) that filter a card list client-side — not just decorative buttons.
 3. **Team section** displaying member name, role (Founder vs. Core Member visually distinguished), and bio.
 4. **Art Resources section** listing external links with descriptions, opening in new tabs.
-5. **Contact section** with at least an email contact method (final content TBD).
-6. Single-page scroll experience — all sections on one page, no separate routes needed for v1.
-7. Fully responsive across mobile/tablet/desktop.
+5. **Contact page** with an email contact method and a working message form (see §7a).
+6. **Multi-page routing** — each section is its own route with its own URL, title and description. The home page carries the hero, an impact strip and teaser cards linking onward. Navigation is real page navigation, not anchor scrolling.
+
+   > Reversed from the original v1 decision (single-page scroll, no routes) at the owner's request. Distinct URLs make sections linkable and shareable, and give each one its own search-engine entry.
+7. Fully responsive across mobile/tablet/desktop, including a working mobile navigation menu.
+8. **SEO baseline** — per-route metadata, canonical URLs, generated OpenGraph share cards, `sitemap.xml`, `robots.txt`, and JSON-LD organization schema.
+
+### 7a. Contact form
+
+- Three fields (name, email, message), server-side validated, with inline errors announced to assistive tech.
+- Submitted through a Next.js Server Action; delivery via Resend (`RESEND_API_KEY`).
+- **Degrades honestly:** with no API key configured, the page shows a labelled `mailto:` link instead of a send button — never a button that silently fails.
+- Honeypot field for basic spam resistance. No stored submissions.
 
 ## 8. Non-Functional Requirements
 
@@ -78,9 +88,9 @@ Dark navy background, lime/orange/sky-blue accent palette, hand-drawn scribble d
 
 ## 11. Open Questions (need Alwin's input before final polish)
 
-1. What should the Contact section actually contain — email only, or also Instagram/other socials?
+1. What should the Contact section actually contain — email only, or also Instagram/other socials? *(Form and email method are built; `contact.email` in `lib/content.ts` is still a placeholder, and `socials` ships with an empty URL so the footer renders nothing rather than an invented handle.)*
 2. Do Fundraiser and Artist Spotlight event categories have real content yet, or should the filters ship with only Workshops populated (and the other two showing an empty state) for now?
-3. Is there a clean, high-resolution logo file available, separate from the one baked into the hero photo?
+3. ~~Is there a clean, high-resolution logo file available?~~ **Resolved** — the mark was supplied in `rupaworks assets/RW assets.pdf` and is now used site-wide (`public/brand/logo-mark.png`). The wordmark is set in Cocomat Pro Bold, a commercial licence; the site uses Baloo 2 as a free stand-in.
 4. Is a custom domain planned, or is the default Vercel subdomain fine for now?
 
 ## 12. Milestones
@@ -89,6 +99,7 @@ Dark navy background, lime/orange/sky-blue accent palette, hand-drawn scribble d
 2. Hero section built and animated
 3. Past Events section built with working filters and real content
 4. Team + Art Resources sections built
-5. Contact section built (pending content)
-6. Full accessibility/performance/responsiveness audit pass
-7. Deploy to Vercel
+5. Contact page built with a working form
+6. Multi-page routing, navigation, and the SEO baseline
+7. Full accessibility/performance/responsiveness audit pass
+8. Deploy to Vercel

@@ -32,6 +32,8 @@ Defined once in the `@theme` block of `app/globals.css` (as `--color-navy`, `--c
 
 **Typography:** Display font must be rounded/characterful (matches the bubbly logo wordmark) — explicitly avoid Inter, Roboto, Arial, or system-ui as the heading font. Body font should be clean and highly legible, 16px minimum base size.
 
+> The original Canva artwork uses **Cocomat Pro Bold** (display), **WC Mano Negra Bta Bold** (the brush script tagline) and **Helvetica LT Pro** (body) — all commercial licences. The site ships **Baloo 2** and **Figtree** as free stand-ins. See `docs/REFERENCE-ASSETS.md`.
+
 **Texture:** Navy backgrounds get a subtle grain/noise overlay (SVG pattern or CSS filter — keep it cheap, not a large raster image).
 
 ## Animation
@@ -46,7 +48,9 @@ Full spec (what to build, what to explicitly skip, and why): `docs/ANIMATION-SPE
 
 ## Code Conventions
 
-- Content lives in typed data files (`lib/content.ts` or `content/*.json`) — components read from these, never hardcode event/team/link data inline in JSX. This keeps future content updates a data-file edit, not a component rewrite.
+- Content lives in typed data files (`lib/content.ts`) — components read from these, never hardcode event/team/link data inline in JSX. This keeps future content updates a data-file edit, not a component rewrite. The route table lives there too (`nav`), so adding a page updates the header, footer, home teasers and sitemap at once.
+- **Never invent a fact to fill a slot.** Missing URLs stay `#` and render a "link pending" note; the Instagram handle stays empty and the footer renders nothing; there is no student-reach figure because none was ever supplied. A visible placeholder is always better than a plausible fabrication.
+- Navigation is real routing (`next/link`), not in-page anchors. Anything reading `nav` gets this for free.
 - Every animated property must be `transform`/`opacity` only — never animate `width`/`height`/`top`/`left` (kills scroll performance).
 - Every animation needs a `prefers-reduced-motion` fallback — check `useReducedMotion()` from Framer Motion and simplify/disable accordingly.
 - Use `next/image` for every image, always with explicit dimensions or a sized container, to avoid layout shift.
@@ -56,7 +60,7 @@ Full spec (what to build, what to explicitly skip, and why): `docs/ANIMATION-SPE
 
 ## Workflow / How to Work in This Repo
 
-- Work section by section, in the milestone order listed in `docs/PRD.md` §12 — don't attempt the whole page in one pass.
+- Work section by section, in the milestone order listed in `docs/PRD.md` §12 — don't attempt the whole site in one pass.
 - After each section is built, do a quick pass against the checklist in `docs/QA-CHECKLIST.md` before moving to the next section.
 - If a design token, layout question, or content gap comes up mid-build, check `docs/PRD.md` §11 (Open Questions) first — several are already flagged as pending owner input rather than something to guess at.
 - Commit after each completed section with a clear message (e.g. `feat: hero section with parallax doodles`).
@@ -75,16 +79,36 @@ npm run typecheck   # tsc --noEmit
 
 ```
 app/
-  layout.tsx          root layout — fonts (Baloo 2 / Figtree / JetBrains Mono), metadata
-  globals.css         Tailwind import + @theme tokens + grain overlay + reduced-motion
-  page.tsx            composes the single-page scroll
+  layout.tsx           root shell — fonts, metadata, JSON-LD, header/footer, skip link
+  globals.css          Tailwind import + @theme tokens + grain overlay + reduced-motion
+  page.tsx             home: hero + impact stats + teasers + CTA
+  events/page.tsx      /events   (wraps PastEvents in Suspense — it reads searchParams)
+  team/page.tsx        /team
+  resources/page.tsx   /resources
+  contact/page.tsx     /contact
+  contact/actions.ts   "use server" — contact form validation + Resend delivery
+  not-found.tsx        404;  loading.tsx  route loading state
+  sitemap.ts / robots.ts / opengraph-image.tsx / icon.png / apple-icon.png
 components/
-  brand/              logo, starburst, scribble (decorative SVG)
-  sections/           hero, past-events, team, resources, contact
+  brand/               logo (real mark + wordmark), starburst, scribble
+  sections/            hero, past-events, team, resources, contact, home-teasers
+  site-header.tsx      fixed header, scrolled backdrop (client)
+  site-nav.tsx         routes, active pill, mobile menu (client)
+  page-shell.tsx       shared wrapper for non-home routes
+  page-transition.tsx  route-entry fade+rise (client)
+  contact-form.tsx     useActionState form (client)
+  impact-stats.tsx     figures derived from lib/content
+  partner-cta.tsx      closing "work with us" block
   scroll-progress.tsx  fixed top progress bar (client)
   reveal.tsx           whileInView stagger wrapper (client)
   section-heading.tsx  shared heading + starburst trio
-  site-header.tsx / site-footer.tsx
+  site-footer.tsx
 lib/
-  content.ts          all copy + typed data (events, members, resources) — from docs/CONTENT.md
+  content.ts           all copy + typed data + the route table — from docs/CONTENT.md
+scripts/
+  import-assets.mjs    installs real photos from `rupaworks assets/` into public/photos
+  extract-photos.mjs   fallback: crops photos out of the reference screenshots
+public/
+  brand/               logo mark (full-colour + dark)
+  photos/              event, hero and resources photography
 ```

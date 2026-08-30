@@ -40,5 +40,9 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
-# scratchpad
+# scratchpad / raw source-asset dumps (kept local, not in git)
 /RupaWorks-Website-Assets/
+/rupaworks assets/
+
+# alternate build dir (see next.config.ts)
+/.next-build/

@@ -1,32 +1,37 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import Link from "next/link";
 import { Logo } from "@/components/brand/logo";
-import { nav } from "@/lib/content";
+import { SiteNav } from "@/components/site-nav";
 
 /**
- * Minimal single-page nav. No routes (PRD §6) — just in-page anchors.
- * Links collapse away on the smallest screens to avoid overflow;
- * the hero + scroll cue carry navigation there.
+ * Fixed header. Transparent over the hero photo, then picking up a backdrop
+ * once the page scrolls so the nav stays legible against page content.
  */
 export function SiteHeader() {
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
   return (
-    <header className="fixed inset-x-0 top-0 z-40">
-      <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
-        <a href="#top" className="rounded" aria-label="RupaWorks, back to top">
+    <header
+      className={`fixed inset-x-0 top-0 z-40 transition-colors duration-300 ${
+        scrolled
+          ? "border-b border-cream/10 bg-navy/85 backdrop-blur"
+          : "border-b border-transparent"
+      }`}
+    >
+      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-6 py-4">
+        <Link href="/" className="rounded" aria-label="RupaWorks, home">
           <Logo size="sm" />
-        </a>
-        <nav aria-label="Sections" className="hidden sm:block">
-          <ul className="flex items-center gap-6 text-sm text-cream/75">
-            {nav.map((link) => (
-              <li key={link.href}>
-                <a
-                  href={link.href}
-                  className="transition-colors hover:text-lime"
-                >
-                  {link.label}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </nav>
+        </Link>
+        <SiteNav />
       </div>
     </header>
   );

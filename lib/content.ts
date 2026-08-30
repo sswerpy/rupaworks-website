@@ -35,10 +35,27 @@ export interface Resource {
 
 /* ------------------------------------------------------------------ */
 
+/** Site-level identity — drives metadata, JSON-LD and the sitemap. */
+export const site = {
+  name: "RupaWorks",
+  tagline: "inspiring creative youth.",
+  description:
+    "RupaWorks is a Bandung, Indonesia highschool student collective running free art workshops for younger students at partner schools.",
+  locality: "Bandung",
+  country: "Indonesia",
+  /** Set NEXT_PUBLIC_SITE_URL in the Vercel project once the domain is final. */
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://rupaworks.vercel.app",
+};
+
+/* ------------------------------------------------------------------ */
+
 export const hero = {
   wordmark: "RupaWorks",
   tagline: "inspiring creative youth.",
   scrollCue: "learn more about our initiative",
+  image: "/photos/hero-workshop.webp",
+  imageAlt:
+    "RupaWorks mentors guiding students through a drawing exercise at a classroom workshop.",
 };
 
 /* ------------------------------------------------------------------ */
@@ -65,6 +82,9 @@ export const events: RupaEvent[] = [
     description:
       "The first workshop from our flagship collaboration with Sekolah Rakyat Menengah Pertama 11. RupaWorks guided students through a hands-on study on the art fundamental of shape and form.",
     category: "workshops",
+    image: "/photos/srmp11-i.webp",
+    imageAlt:
+      "Students seated around a long table sketching on paper while a RupaWorks mentor leans in to help.",
   },
   {
     id: "srmp11-ii",
@@ -74,6 +94,9 @@ export const events: RupaEvent[] = [
     description:
       "Our team visited the SRMP 11 campus in Cisarua to host a workshop that focuses on the initial stages of ideation to create a unique character of their own.",
     category: "workshops",
+    image: "/photos/srmp11-ii.webp",
+    imageAlt:
+      "A large group of SRMP 11 students and the RupaWorks team posing together in a school hall.",
   },
   {
     id: "srmp11-iii",
@@ -83,6 +106,9 @@ export const events: RupaEvent[] = [
     description:
       "We concluded our collaboration with SRMP 11 with a workshop centered around the collaborative aspects of character designs as students produce their final works.",
     category: "workshops",
+    image: "/photos/srmp11-iii.webp",
+    imageAlt:
+      "Students in school uniform drawing together at a shared table, one pointing at a classmate's sketch.",
   },
   {
     id: "sarijadi179-i",
@@ -92,6 +118,9 @@ export const events: RupaEvent[] = [
     description:
       "RupaWorks kickstarted our collaboration with SDN Sarijadi 179 with an in-depth exploration of shape language based on existing characters.",
     category: "workshops",
+    image: "/photos/sarijadi179-i.webp",
+    imageAlt:
+      "Primary school students gathered at the front of an art room whose walls are covered in student artwork.",
   },
   {
     id: "sarijadi179-ii",
@@ -101,6 +130,9 @@ export const events: RupaEvent[] = [
     description:
       "After observing these students' passion for color, the RupaWorks team organized our next workshop centered around an art fundamental they love: color theory.",
     category: "workshops",
+    image: "/photos/sarijadi179-ii.webp",
+    imageAlt:
+      "A RupaWorks mentor leaning over a table to guide young students drawing on paper and a tablet.",
   },
   {
     id: "sarijadi179-iii",
@@ -110,6 +142,9 @@ export const events: RupaEvent[] = [
     description:
       "In this workshop, our team explained the way professionals create characters and started walking students through the process with the very first step: silhouette exploration.",
     category: "workshops",
+    image: "/photos/sarijadi179-iii.webp",
+    imageAlt:
+      "A mentor and two smiling young students working together over a tablet and a painted sheet of paper.",
   },
   {
     id: "sarijadi179-iv",
@@ -119,6 +154,9 @@ export const events: RupaEvent[] = [
     description:
       "During this workshop, the RupaWorks team guided students through their final character design project. They came up with unique designs collaboratively and presented their ideas with the rest of the class.",
     category: "workshops",
+    image: "/photos/sarijadi179-iv.webp",
+    imageAlt:
+      "Four students drawing at a table stacked with art supplies, finished paintings pinned on the wall behind them.",
   },
 ];
 
@@ -129,9 +167,18 @@ export const emptyCategoryNote: Record<
 > = {
   fundraisers:
     "We're putting our fundraiser highlights together — check back soon.",
-  "artist-spotlight":
-    "Artist spotlights are on the way — check back soon.",
+  "artist-spotlight": "Artist spotlights are on the way — check back soon.",
 };
+
+/**
+ * Schools RupaWorks has partnered with. Listed explicitly rather than derived
+ * from `events[].location`, because several workshops are *hosted* at Bandung
+ * Independent School — a venue, not a partner.
+ */
+export const partnerSchools = [
+  "Sekolah Rakyat Menengah Pertama 11",
+  "SDN Sarijadi 179",
+];
 
 /* ------------------------------------------------------------------ */
 
@@ -170,6 +217,9 @@ export const resources = {
   heading: "art resources",
   intro:
     "As part of our commitment to making art more accessible for everyone, we've compiled useful art education sources, as well as our own!",
+  image: "/photos/resources-workshop.webp",
+  imageAlt:
+    "RupaWorks members sitting with students around a table spread with reference images and drawings.",
 };
 
 export const resourceLinks: Resource[] = [
@@ -219,11 +269,63 @@ export const contact = {
     "Interested in bringing RupaWorks to your school, or want to support what we do? Reach out.",
   email: "hello@rupaworks.org",
   pending: true,
+  formIntro:
+    "Send us a message and we'll get back to you. Schools looking to host a workshop are especially welcome.",
 };
 
-export const nav = [
-  { label: "Past Events", href: "#past-events" },
-  { label: "Our Team", href: "#team" },
-  { label: "Art Resources", href: "#resources" },
-  { label: "Contact", href: "#contact" },
+/** Social profiles. An entry with an empty `url` renders nothing. */
+export const socials: { label: string; handle?: string; url: string }[] = [
+  {
+    label: "Instagram",
+    handle: "@rupa.works",
+    url: "https://www.instagram.com/rupa.works/",
+  },
 ];
+
+/* ------------------------------------------------------------------ */
+
+/** Route table — drives the header nav, the home teasers and the sitemap. */
+export const nav = [
+  {
+    label: "Past Events",
+    href: "/events",
+    heading: pastEvents.heading,
+    blurb:
+      "Seven workshops with two partner schools, from shape and form through to final character designs.",
+    image: events[0].image,
+    imageAlt: events[0].imageAlt,
+  },
+  {
+    label: "Our Team",
+    href: "/team",
+    heading: team.heading,
+    blurb: team.intro,
+    image: events[1].image,
+    imageAlt: events[1].imageAlt,
+  },
+  {
+    label: "Art Resources",
+    href: "/resources",
+    heading: resources.heading,
+    blurb: resources.intro,
+    image: resources.image,
+    imageAlt: resources.imageAlt,
+  },
+  {
+    label: "Contact",
+    href: "/contact",
+    heading: contact.heading,
+    blurb: contact.intro,
+    image: events[6].image,
+    imageAlt: events[6].imageAlt,
+  },
+];
+
+/** Per-route title/description copy, kept beside the content it describes. */
+export const pageMeta: Record<string, { title: string; description: string }> = {
+  "/": { title: site.tagline, description: site.description },
+  "/events": { title: "Past Events", description: pastEvents.intro },
+  "/team": { title: "Our Team", description: team.intro },
+  "/resources": { title: "Art Resources", description: resources.intro },
+  "/contact": { title: "Contact", description: contact.intro },
+};

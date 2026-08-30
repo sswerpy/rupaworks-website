@@ -21,6 +21,7 @@ or deploys without you asking.
 | 03 | Past Events | proofread every card |
 | 04 | Team & Art Resources | supply real URLs |
 | 05 | Contact | finalize content with Alwin |
+| 05b | Multi-page routing, nav, SEO, assets | review the new pages |
 | 06 | Full audit | final device pass + Lighthouse |
 | 07 | Deploy & handoff | mostly yours |
 
@@ -103,6 +104,24 @@ Email contact method at minimum. Content is still undefined — build it without
 - **[You]** **Finalize the contact content** with Alwin — at least an email address, plus any socials decided in Phase 00.
 - **[Claude]** Build the Contact section from whatever's confirmed. If content is still pending, ship a **clearly-marked placeholder** (email method minimum) rather than a broken or missing section.
 - **[Claude]** Commit.
+
+---
+
+## Phase 05b — Multi-page routing, navigation, SEO & real assets
+
+Reverses the original single-page decision at the owner's request, and brings in
+the supporting pieces a real site needs.
+
+- **[Done]** Split the scroll into routes — `/`, `/events`, `/team`, `/resources`, `/contact` — with the home page carrying the hero, impact stats and teaser cards.
+- **[Done]** Real navigation: `next/link` routing, active-page state, and a **mobile menu** (the old header hid its links entirely below 640px, so phones had no navigation at all).
+- **[Done]** 404 page, route loading state, skip-to-content link.
+- **[Done]** SEO baseline — per-route metadata and canonicals, generated OpenGraph card, `sitemap.xml`, `robots.txt`, JSON-LD, favicon from the real logo mark.
+- **[Done]** Contact form via a Server Action, with a mailto fallback when no email key is set.
+- **[Done]** Impact stats (derived from the content file), shareable filter URLs, "partner with us" CTA.
+- **[Done]** Installed the real **logo mark** from `rupaworks assets/RW assets.pdf` — resolves Phase 00's logo item and PRD §11 Q3.
+- **[You]** Create a **Resend account** (free tier) and put `RESEND_API_KEY` in the Vercel project. Until then the contact page shows a mailto link instead of the form.
+- **[You]** Drop the **original photos** into `rupaworks assets/` and run `node scripts/import-assets.mjs` — see that folder's README for the filenames. The site currently uses stand-ins cropped from the Canva screenshots.
+- **[You]** Still wanted: a **clean hero photo** (the reference one has artwork baked over it), the **6 resource URLs**, the **real contact email**, and the **Instagram handle**.
 
 ---
 

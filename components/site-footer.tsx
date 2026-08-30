@@ -1,14 +1,62 @@
-import { hero } from "@/lib/content";
+import Link from "next/link";
+import { site, nav, contact, socials } from "@/lib/content";
 
 export function SiteFooter() {
+  const links = socials.filter((s) => s.url);
+
   return (
-    <footer className="border-t border-cream/10 px-6 py-10">
-      <div className="mx-auto flex max-w-6xl flex-col items-center gap-2 text-center text-sm text-cream/50">
-        <p className="font-display text-base text-cream/70">
-          {hero.wordmark} — {hero.tagline}
+    <footer className="border-t border-cream/10 px-6 py-12">
+      <div className="mx-auto flex max-w-6xl flex-col gap-8">
+        <div className="flex flex-col gap-8 sm:flex-row sm:justify-between">
+          <div className="max-w-xs">
+            <p className="font-display text-xl text-cream/90">
+              {site.name} &mdash; {site.tagline}
+            </p>
+            <p className="mt-2 text-sm text-cream/50">
+              {site.locality}, {site.country} &middot; a youth-run art-education
+              initiative
+            </p>
+          </div>
+
+          <nav aria-label="Footer">
+            <ul className="flex flex-col gap-2 text-sm">
+              {nav.map((link) => (
+                <li key={link.href}>
+                  <Link
+                    href={link.href}
+                    className="text-cream/70 transition-colors hover:text-lime"
+                  >
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <div className="flex flex-col gap-2 text-sm">
+            <a
+              href={`mailto:${contact.email}`}
+              className="text-cream/70 transition-colors hover:text-lime"
+            >
+              {contact.email}
+            </a>
+            {links.map((s) => (
+              <a
+                key={s.label}
+                href={s.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-cream/70 transition-colors hover:text-lime"
+              >
+                {s.label}
+              </a>
+            ))}
+          </div>
+        </div>
+
+        <p className="border-t border-cream/10 pt-6 text-sm text-cream/40">
+          &copy; {new Date().getFullYear()} {site.name}
         </p>
-        <p>Bandung, Indonesia · a youth-run art-education initiative</p>
-        <p>© {new Date().getFullYear()} RupaWorks</p>
       </div>
     </footer>
   );

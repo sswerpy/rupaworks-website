@@ -36,6 +36,29 @@ Run through this after building each section, and again in full before deploying
 - [ ] Below-the-fold content lazy-loaded
 - [ ] No unused/duplicate font weights loaded
 
+## Routing & navigation
+- [ ] Every header/footer nav link changes the URL and renders a distinct page
+- [ ] Active route is visually indicated and carries `aria-current="page"`
+- [ ] Mobile menu is reachable and every route works from it at 375px
+- [ ] Browser back/forward behave correctly, including after filtering events
+- [ ] `/events?category=fundraisers` loads with that filter already applied
+- [ ] An unknown URL renders the 404 page, not a crash
+- [ ] Skip-to-content link appears on first Tab and jumps to `#main`
+
+## SEO
+- [ ] Every route has a unique `<title>`, description and canonical URL
+- [ ] `/sitemap.xml` and `/robots.txt` resolve and list the real origin
+- [ ] OpenGraph card renders at `/opengraph-image` and looks right at small sizes
+- [ ] JSON-LD parses (paste into Google's Rich Results Test)
+
+## Contact form
+- [ ] With no `RESEND_API_KEY`, the mailto fallback shows and is clearly labelled
+- [ ] Empty submit shows per-field errors, wired via `aria-describedby`
+- [ ] Errors and success are announced (`aria-live`), not just shown
+- [ ] Typed values survive a failed submit
+- [ ] Submit button shows a pending state and cannot be double-fired
+
 ## Content
 - [ ] Copy matches `docs/CONTENT.md` exactly (no paraphrasing of factual details like dates/locations)
-- [ ] Placeholder sections (Contact, Fundraisers, Artist Spotlight) clearly marked as pending, not silently left broken
+- [ ] Placeholder content (resource URLs, contact address, Fundraisers, Artist Spotlight) clearly marked as pending, not silently left broken
+- [ ] No invented facts anywhere — no made-up handles, URLs, or figures standing in for missing data

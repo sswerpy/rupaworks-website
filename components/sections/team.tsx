@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { team, members } from "@/lib/content";
 import { SectionHeading } from "@/components/section-heading";
 import { Reveal, RevealItem } from "@/components/reveal";
@@ -7,7 +8,7 @@ export function Team() {
     <section
       id="team"
       aria-labelledby="team-heading"
-      className="scroll-mt-20 px-6 py-24"
+      className="scroll-mt-20 px-6 py-16"
     >
       <div className="mx-auto max-w-5xl">
         <SectionHeading id="team-heading" title={team.heading}>
@@ -18,18 +19,31 @@ export function Team() {
           {members.map((member) => {
             const isFounder = member.role === "Founder";
             return (
-              <RevealItem key={member.name}>
+              <RevealItem key={member.name} className="h-full">
                 <article
-                  className={`flex h-full flex-col gap-4 rounded-2xl border bg-navy-800/70 p-6 ${
+                  className={`flex h-full flex-col gap-4 rounded-2xl border bg-navy-800/70 p-6 transition-transform duration-300 hover:-translate-y-1 ${
                     isFounder
                       ? "border-orange/50 ring-1 ring-orange/20"
                       : "border-cream/10"
                   }`}
                 >
-                  <div className="flex flex-wrap items-baseline justify-between gap-2">
-                    <h3 className="text-2xl text-lime sm:text-3xl">
-                      {member.name}
-                    </h3>
+                  <div className="flex flex-wrap items-center justify-between gap-3">
+                    <div className="flex items-center gap-3">
+                      {/* Renders only once a member has a photo — the cards are
+                          designed to read correctly either way. */}
+                      {member.image ? (
+                        <Image
+                          src={member.image}
+                          alt=""
+                          width={56}
+                          height={56}
+                          className="size-14 shrink-0 rounded-full object-cover"
+                        />
+                      ) : null}
+                      <h3 className="text-2xl text-lime sm:text-3xl">
+                        {member.name}
+                      </h3>
+                    </div>
                     <span
                       className={`font-display text-sm uppercase tracking-wide ${
                         isFounder ? "text-orange" : "text-sky"
