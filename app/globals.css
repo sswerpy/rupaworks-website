@@ -82,6 +82,26 @@ h1, h2, h3, h4 {
 }
 
 /* ------------------------------------------------------------------ *
+ *  Route entrance (components/page-transition.tsx). Same `backwards` trick as
+ *  the reveal below: this wraps every page, so it must never be able to leave
+ *  the site invisible.
+ * ------------------------------------------------------------------ */
+@keyframes page-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.page-enter {
+  animation: page-enter 0.35s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+/* ------------------------------------------------------------------ *
  *  Section entrance reveal (components/reveal.tsx).
  *
  *  `backwards` fill means the hidden state only ever exists *during* the

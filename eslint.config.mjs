@@ -12,6 +12,11 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Alternate build dir used to build alongside a running dev server
+    // on Windows — see distDir in next.config.ts.
+    ".next-build/**",
+    // Supplied originals, not source.
+    "rupaworks assets/**",
   ]),
 ]);
 

@@ -1,25 +1,44 @@
 # ASSETS-NEEDED.md — what's still wanted from Alwin
 
-Priority: **P1** blocks a good-looking result · **P2** strong improvement · **P3** nice to have.
+Most of the original list is now resolved: the asset PDF supplied the logo, the
+decorative artwork, the exact brand colours and the font names, and 495 original
+photographs arrived alongside it. What's left is below.
 
-Two of the original P1 items — the logo and the font identification — were
-answered by `rupaworks assets/RW assets.pdf`. What's left is below.
+Priority: **P1** blocks launch · **P2** strong improvement · **P3** nice to have.
 
 ---
 
-## ✅ Resolved
+## Still needed
 
-### Logo
-The paintbrush-as-person mark was extracted from the asset PDF and is now used
-site-wide: the header/hero lockup, the favicon, the Apple touch icon and the
-OpenGraph share card. Files live in `public/brand/` (full-colour and dark).
+### 1. Real resource URLs — P1
 
-*Still nice to have (P3):* a true **SVG** of the mark. The current file is a
-600px PNG, which is sharp at every size the site uses it, but vector would be
-cleaner and smaller.
+All six links on `/resources` render as "link pending": RupaWorks Slidedecks
+Drive, Sinix Design, Proko, NMA Figure Drawing, Line of Action, Winged Canvas.
+One-line edit each in `lib/content.ts`.
 
-### Fonts
-Identified from the PDF's embedded font table — no guessing needed:
+### 2. Resend API key — P1
+
+Free tier. Until `RESEND_API_KEY` is set, `/contact` shows a labelled mailto
+link instead of the message form — deliberately, so nothing fails silently. See
+`.env.example`.
+
+### 3. Photos for SDN Sarijadi 179 – Workshop I — P2
+
+The `SDN SARIJADI 2026 Feb. 4` folder contains one video and no photographs, so
+that card is the only place still using a crop from the Canva screenshots. Any
+photo from that session fixes it: name it `sarijadi179-i.jpg`, drop it in
+`rupaworks assets/`, run `npm run assets:import`.
+
+### 4. A clean hero photograph — P2
+
+The hero currently uses a real classroom shot from the Oct. 1 workshop, which
+works well. A photo chosen *for* the hero — wide, with calm space in the middle
+for the wordmark — would be better. The original Canva hero image can't be
+reused: the logo and artwork are baked into it.
+
+### 5. Fonts — P2
+
+Identified from the PDF, no guessing needed:
 
 | Role | Original | Shipping instead |
 |---|---|---|
@@ -27,74 +46,42 @@ Identified from the PDF's embedded font table — no guessing needed:
 | Tagline brush script | **WC Mano Negra Bta Bold** | Baloo 2 (no script substitute) |
 | Body | **Helvetica LT Pro** | Figtree |
 
-All three originals are commercial licences. If RupaWorks licenses them, drop
-the `.woff2` files into `public/fonts/` and the swap is a few lines in
+All three are commercial licences. If RupaWorks licenses them, drop the
+`.woff2` files into `public/fonts/` — the swap is a few lines in
 `app/layout.tsx` plus the `@theme` block in `app/globals.css`.
 
-The tagline is the most visible gap — "inspiring creative youth." is a brush
-script in the reference and currently renders in the rounded display face.
+The tagline is the most visible gap: *"inspiring creative youth."* is a brush
+script in the original and currently renders in the rounded display face.
+
+### 6. Team headshots — P3
+
+Optional. The reference cards are text-only, and the layout reads correctly
+without them. To add: name the files `valerie` / `jane` / `michelle` / `keanu`,
+run the import, then set `image: "/photos/team-<name>.webp"` on that member in
+`lib/content.ts`.
+
+### 7. An SVG of the logo mark — P3
+
+The current file is a 600px PNG extracted from the PDF, sharp at every size the
+site uses. Vector would be cleaner and smaller.
 
 ---
 
-## 1. Photos — P1
+## Resolved
 
-**This is the biggest remaining gap.** `public/photos/` currently holds crops
-lifted out of the Canva reference screenshots — they're only ~492px wide and
-screenshot-grade.
-
-Drop the originals into `rupaworks assets/` and run:
-
-```bash
-npm run assets:import
-```
-
-See `rupaworks assets/README.md` for the exact filenames. Files can arrive a few
-at a time; anything not supplied keeps its current stand-in.
-
-| Where | What | Spec |
-|---|---|---|
-| **Hero** | the classroom-workshop photo, **without** logo/text baked in | landscape, ≥ 2400px wide |
-| **Past Events** | one photo per workshop (7 total) | ≥ 1400px wide |
-| **Art Resources** | one workshop photo for the side panel | ≥ 1200px |
-| **Team** (optional) | headshots for the 4 members | ≥ 800px square — the reference cards are text-only, so only if you want faces |
-
-> The hero photo genuinely cannot be recovered from the reference: the logo,
-> scribbles and starbursts are composited on top of it, and the cleanest window
-> anywhere in that image still contains 3.6% brand-colour pixels. It currently
-> reuses a real workshop photo.
-
-## 2. Real content — P1 before launch
-
-- **6 resource URLs** — RupaWorks Slidedecks Drive, Sinix Design, Proko, NMA
-  Figure Drawing, Line of Action, Winged Canvas. All currently render as
-  "link pending".
-- **Contact email** — `hello@rupaworks.org` in `lib/content.ts` is invented and
-  marked as a placeholder on the page.
-- **Instagram handle / other socials** — the footer and contact page have slots
-  built; they render nothing until a URL is filled in.
-- **Resend API key** — free tier. Until it's set, the contact page shows a
-  mailto link instead of the message form.
-- Confirm **Fundraisers / Artist Spotlight** ship as "coming soon" for v1.
-
-## 3. Decorative doodle assets — P2
-
-The blue scribble tangles, lime spiky brush-starbursts and multi-colour 6-petal
-flower bursts are currently SVG approximations. The asset PDF did **not** contain
-them as images (the section headings in it are live vector text, and the only
-raster layers behind them are near-transparent drop shadows).
-
-| Asset | Format |
-|---|---|
-| Blue scribble / tangle line-art (2–3 variations) | transparent PNG ≥ 1500px, or SVG |
-| Lime spiky brush "starburst" (2 sizes) | transparent PNG / SVG |
-| 6-petal flower burst — lime, blue, orange | transparent PNG / SVG |
-| Hand-drawn circle + down-arrow (scroll cue) | transparent PNG / SVG |
-
-→ `public/doodles/`. Without these the shapes stay clean-vector rather than
-hand-painted — close in layout, different in texture.
-
-## 4. Exact brand colours — P3
-
-The tokens in `app/globals.css` are eyedropped approximations. If there's a
-brand guide with exact hex values for navy / lime / orange / sky-blue / text,
-send them and the tokens get corrected in one place.
+- **Logo** — the paintbrush-figure mark was extracted from the asset PDF and now
+  drives the header lockup, hero, favicon, Apple touch icon and share card.
+  `public/brand/`.
+- **Decorative artwork** — the blue scribble tangles, lime star-bursts, flower
+  trio and hand-drawn arrow are the real brand shapes, pulled from the PDF as
+  vector paths rather than approximated. `public/doodles/` and
+  `components/brand/starburst.tsx`.
+- **Exact brand colours** — read from the PDF's own fill operators and applied
+  to the tokens in `app/globals.css` (lime `#b8ff03`, sky `#0693d3`, orange
+  `#f5763e`). No more eyedropped guesses.
+- **Workshop photography** — six of the seven workshops now use real originals,
+  picked from the 495 supplied. See `docs/REFERENCE-ASSETS.md`.
+- **Instagram** — [@rupa.works](https://www.instagram.com/rupa.works/), linked
+  in the footer and on the contact page.
+- **Contact email** — rupaworkss@gmail.com, live on the contact page and in the
+  footer. The "placeholder" notice is gone.

@@ -12,9 +12,15 @@ Use the existing doodle/scribble line art and star-burst PNG assets as parallax 
 - Do NOT introduce a WebGL/Three.js canvas anywhere in this project.
 
 ### 2. Staggered section entrance reveal
-As each section scrolls into view, its heading/cards/content fade + slide in with a short stagger between elements (e.g. 60–100ms offset per child).
-- Use Framer Motion `whileInView` with `viewport={{ once: true }}` (don't re-trigger every scroll pass — cheaper and less distracting).
-- One entrance animation per section — not per individual sub-element beyond the stagger group.
+Each section's heading/cards/content fade + slide in with a short stagger between elements (60–100ms offset per child). One entrance animation per section — not per individual sub-element beyond the stagger group.
+
+**Implemented as a CSS keyframe on mount, not Framer Motion `whileInView`.** This is a deliberate departure from the original plan:
+
+- `components/reveal.tsx` wraps the site's *actual content* — every event card, team member and resource link. A JS scroll trigger has to hide that content first and then be relied on to un-hide it, so anything that stops the trigger running (a hydration error, a frame callback that never fires, JS disabled) leaves the page permanently blank. That failure was reproduced in this repo: all seven event cards rendered at `opacity: 0` and never recovered.
+- The CSS version uses `animation-fill-mode: backwards`, so the hidden state only exists *during* the animation. Content is visible by default and the motion is purely additive — the worst case is an entrance that doesn't play.
+- Losing the scroll trigger costs little now that each section is its own route (PRD §6): sections start near the top of their page, so a mount-time entrance reads much as the scroll-triggered one did on the old single-page scroll.
+
+Framer Motion is still used where it earns its keep and where failure is cosmetic: the hero parallax, page transitions, the nav and filter `layoutId` pills, and the contact form's pending state.
 
 ### 3. Thin scroll-progress indicator
 A slim fixed bar (2–4px) at the top of the viewport that fills as the user scrolls through the page. Cheap (`scaleX` transform driven by `useScroll`), gives a sense of journey/progress similar to Kage's "raising the mountain temple 0%" counter, without the cost.

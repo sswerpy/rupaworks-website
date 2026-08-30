@@ -20,11 +20,13 @@ Scaffolded with `create-next-app@latest` — actual installed versions:
 
 ## Design Tokens
 
+These are the exact values from the brand artwork, not eyedropped from screenshots.
+
 ```css
 --color-bg-navy: #0f1a2e;
---color-lime: #c4f000;
---color-orange: #f5893f;
---color-sky-blue: #4fa8e0;
+--color-lime: #b8ff03;
+--color-orange: #f5763e;
+--color-sky-blue: #0693d3;
 --color-text-light: #e8f2d8;
 ```
 
@@ -33,6 +35,16 @@ Defined once in the `@theme` block of `app/globals.css` (as `--color-navy`, `--c
 **Typography:** Display font must be rounded/characterful (matches the bubbly logo wordmark) — explicitly avoid Inter, Roboto, Arial, or system-ui as the heading font. Body font should be clean and highly legible, 16px minimum base size.
 
 > The original Canva artwork uses **Cocomat Pro Bold** (display), **WC Mano Negra Bta Bold** (the brush script tagline) and **Helvetica LT Pro** (body) — all commercial licences. The site ships **Baloo 2** and **Figtree** as free stand-ins. See `docs/REFERENCE-ASSETS.md`.
+
+**Orange counters are the brand signature.** Letters with an enclosed counter —
+o, e, p, a, g, b, d, q — carry an orange disc in that counter against lime type.
+Apply it with `<CounterText>` (`components/brand/counter-text.tsx`), and only on
+**section headings and the wordmark**: card titles and member names are plain
+lime in the reference, and peppering those would turn a signature into a tic.
+The disc geometry is tuned per letter for Baloo 2; changing the display font
+means re-tuning `COUNTERS`.
+
+**Decorative marks are real artwork, not approximations.** The scribbles, star-bursts and flowers were extracted as vector paths from `rupaworks assets/RW assets.pdf`. Don't hand-draw replacements — if a new shape is needed, check the PDF first.
 
 **Texture:** Navy backgrounds get a subtle grain/noise overlay (SVG pattern or CSS filter — keep it cheap, not a large raster image).
 
@@ -52,7 +64,8 @@ Full spec (what to build, what to explicitly skip, and why): `docs/ANIMATION-SPE
 - **Never invent a fact to fill a slot.** Missing URLs stay `#` and render a "link pending" note; the Instagram handle stays empty and the footer renders nothing; there is no student-reach figure because none was ever supplied. A visible placeholder is always better than a plausible fabrication.
 - Navigation is real routing (`next/link`), not in-page anchors. Anything reading `nav` gets this for free.
 - Every animated property must be `transform`/`opacity` only — never animate `width`/`height`/`top`/`left` (kills scroll performance).
-- Every animation needs a `prefers-reduced-motion` fallback — check `useReducedMotion()` from Framer Motion and simplify/disable accordingly.
+- Every animation needs a `prefers-reduced-motion` fallback — check `useReducedMotion()` from Framer Motion and simplify/disable accordingly. The global `@media (prefers-reduced-motion)` block in `globals.css` covers the CSS keyframes.
+- **Never let an animation gate real content.** The section entrance reveal (`components/reveal.tsx`) is a CSS keyframe with `animation-fill-mode: backwards`, so content is visible by default and the motion is additive. A JS scroll/observer trigger that hides content first will, when it fails, leave the page blank — that happened here and cost the whole event list. Use Framer Motion for motion whose failure is cosmetic (parallax, page transitions, `layoutId` pills), not for revealing content.
 - Use `next/image` for every image, always with explicit dimensions or a sized container, to avoid layout shift.
 - Filter buttons (Past Events section) must carry real `aria-pressed` state — they are functional controls, not decorative pills.
 - Minimum touch target 44×44px on all interactive elements, 8px+ spacing between adjacent ones.
@@ -65,6 +78,16 @@ Full spec (what to build, what to explicitly skip, and why): `docs/ANIMATION-SPE
 - If a design token, layout question, or content gap comes up mid-build, check `docs/PRD.md` §11 (Open Questions) first — several are already flagged as pending owner input rather than something to guess at.
 - Commit after each completed section with a clear message (e.g. `feat: hero section with parallax doodles`).
 
+## Photos
+
+Originals live in `rupaworks assets/` (not served). `npm run assets:import`
+resizes and installs them into `public/photos/` using the curated slot map in
+`scripts/selected-photos.json`. Change a pick by editing that file and re-running
+— never hand-edit files in `public/photos/`.
+
+> Next's dev server caches optimised images aggressively. After re-importing,
+> restart `next dev` or you'll keep seeing the previous photo.
+
 ## Commands
 
 ```bash
@@ -73,7 +96,20 @@ npm run build       # production build (run before every deploy)
 npm run start       # serve the production build
 npm run lint        # eslint
 npm run typecheck   # tsc --noEmit
+npm run assets:import  # install photos from `rupaworks assets/` into public/photos
+node scripts/shot.mjs <url> mobile desktop   # responsive screenshots + overflow check
+node scripts/extract-brand-vectors.mjs       # re-extract decorative vectors from the asset PDF
 ```
+
+> **Checking mobile:** use `scripts/shot.mjs`, not `chrome --screenshot`. Chrome's
+> `--window-size` clamps to roughly 485px on Windows, so a plain screenshot run
+> silently renders the *desktop* layout and crops it — a phone layout looks
+> broken when it isn't, and a real break goes unseen. `shot.mjs` drives Chrome
+> over CDP, sets a true CSS viewport, and reports `scrollW > vw` as a horizontal
+> overflow.
+
+> On Windows a running `next dev` locks `.next`, so a concurrent `next build`
+> fails with EPERM. Build beside it with `NEXT_DIST_DIR=.next-build npm run build`.
 
 ## Project Structure
 
@@ -109,6 +145,7 @@ scripts/
   import-assets.mjs    installs real photos from `rupaworks assets/` into public/photos
   extract-photos.mjs   fallback: crops photos out of the reference screenshots
 public/
-  brand/               logo mark (full-colour + dark)
+  brand/               logo mark (full-colour + dark), from the asset PDF
+  doodles/             scribble tangles, brush star, arrow — real brand vectors
   photos/              event, hero and resources photography
 ```

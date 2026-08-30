@@ -28,15 +28,15 @@ export function ImpactStats() {
   ];
 
   return (
-    <section aria-label="Our impact so far" className="px-6 py-12">
-      <Reveal className="mx-auto grid max-w-5xl gap-4 sm:grid-cols-3">
+    <section aria-label="Our impact so far" className="px-5 py-10 sm:px-6 sm:py-12">
+      <Reveal className="mx-auto grid max-w-5xl grid-cols-3 gap-2 sm:gap-4">
         {stats.map((stat) => (
           <RevealItem key={stat.label}>
-            <div className="h-full rounded-2xl border border-cream/10 bg-navy-800/60 px-6 py-7 text-center">
-              <p className="font-display text-5xl leading-none text-lime">
+            <div className="h-full rounded-2xl border border-cream/10 bg-navy-800/60 px-2 py-5 text-center sm:px-6 sm:py-7">
+              <p className="font-display text-3xl leading-none text-lime sm:text-4xl md:text-5xl">
                 {stat.value}
               </p>
-              <p className="mt-2 text-sm uppercase tracking-wide text-cream/60">
+              <p className="mt-2 text-[0.7rem] uppercase tracking-wide text-cream/60 sm:text-sm">
                 {stat.label}
               </p>
             </div>

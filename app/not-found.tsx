@@ -9,7 +9,7 @@ export const metadata = {
 
 export default function NotFound() {
   return (
-    <div className="relative overflow-hidden px-6 pb-24 pt-36">
+    <div className="relative overflow-hidden px-5 pb-16 pt-32 sm:px-6 sm:pb-24 sm:pt-36">
       <div aria-hidden="true" className="pointer-events-none absolute inset-0">
         <Starburst className="absolute -left-10 top-24 size-40 text-lime/20" />
         <Starburst className="absolute right-[8%] bottom-24 size-28 text-orange/20" />

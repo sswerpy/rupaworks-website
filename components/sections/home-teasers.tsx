@@ -10,13 +10,13 @@ import { Reveal, RevealItem } from "@/components/reveal";
  */
 export function HomeTeasers() {
   return (
-    <section aria-labelledby="explore-heading" className="px-6 pb-12 pt-4">
+    <section aria-labelledby="explore-heading" className="px-5 pb-12 pt-4 sm:px-6">
       <div className="mx-auto max-w-5xl">
         <h2 id="explore-heading" className="sr-only">
           Explore RupaWorks
         </h2>
 
-        <Reveal className="grid gap-6 sm:grid-cols-2">
+        <Reveal className="grid gap-4 sm:grid-cols-2 sm:gap-6">
           {nav.map((item) => (
             <RevealItem key={item.href} className="h-full">
               <Link
@@ -39,15 +39,15 @@ export function HomeTeasers() {
                   </div>
                 ) : null}
 
-                <div className="flex flex-1 flex-col gap-3 p-6">
-                  <h3 className="flex items-center gap-2 text-3xl lowercase text-lime">
+                <div className="flex flex-1 flex-col gap-3 p-5 sm:p-6">
+                  <h3 className="flex items-center gap-2 text-2xl lowercase text-lime sm:text-3xl">
                     {item.heading}
                     <ArrowRight
                       aria-hidden="true"
                       className="size-5 text-sky transition-transform duration-300 group-hover:translate-x-1"
                     />
                   </h3>
-                  <p className="text-cream/75">{item.blurb}</p>
+                  <p className="text-sm text-cream/75 sm:text-base">{item.blurb}</p>
                 </div>
               </Link>
             </RevealItem>

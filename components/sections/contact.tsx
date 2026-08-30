@@ -16,14 +16,14 @@ export function Contact() {
     <section
       id="contact"
       aria-labelledby="contact-heading"
-      className="scroll-mt-20 px-6 py-16"
+      className="scroll-mt-20 px-5 py-12 sm:px-6 sm:py-16"
     >
       <div className="mx-auto max-w-5xl">
         <SectionHeading id="contact-heading" title={contact.heading}>
           <p>{contact.intro}</p>
         </SectionHeading>
 
-        <div className="mt-12 grid gap-12 md:grid-cols-[1fr_minmax(0,18rem)]">
+        <div className="mt-8 grid gap-10 sm:mt-12 md:grid-cols-[1fr_minmax(0,16rem)] md:gap-12 lg:grid-cols-[1fr_minmax(0,18rem)]">
           <div>
             <p className="mb-8 max-w-xl text-cream/75">{contact.formIntro}</p>
 
@@ -37,7 +37,7 @@ export function Contact() {
                 </p>
                 <a
                   href={`mailto:${contact.email}`}
-                  className="inline-flex min-h-11 w-fit items-center gap-3 rounded-full bg-lime px-6 py-3 font-display text-lg text-navy transition-transform hover:-translate-y-0.5"
+                  className="inline-flex min-h-11 w-fit max-w-full items-center gap-3 rounded-full bg-lime px-5 py-3 font-display text-base text-navy transition-transform hover:-translate-y-0.5 sm:px-6 sm:text-lg"
                 >
                   <Mail className="size-5" aria-hidden="true" />
                   {contact.email}

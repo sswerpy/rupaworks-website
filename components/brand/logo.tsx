@@ -1,23 +1,26 @@
 import Image from "next/image";
 import { site } from "@/lib/content";
+import { CounterText } from "@/components/brand/counter-text";
 
 /**
- * RupaWorks lockup: the real brand mark standing in for the "R", followed by
- * the "upaWorks" wordmark — the same construction as the Canva original.
+ * RupaWorks lockup: the brand mark standing in for the "R", then "upaWorks" —
+ * the same construction as the Canva original, where the mark *is* the R.
  *
- * The mark was extracted from `rupaworks assets/RW assets.pdf`. The wordmark
- * there is set in Cocomat Pro Bold, a commercial licence, so the type here is
- * Baloo 2 — the closest free rounded display face. See docs/REFERENCE-ASSETS.md
- * for the full font list.
+ * All lime, with orange discs in the counters of the p, a and o, matching the
+ * reference exactly. The mark was extracted from `rupaworks assets/RW
+ * assets.pdf`; the wordmark there is Cocomat Pro Bold (a commercial licence),
+ * so the type here is Baloo 2 — the closest free rounded display face.
  *
  * The visible glyphs read "upaWorks", so they are hidden from assistive tech
- * and the whole lockup is announced once, correctly, as "RupaWorks".
+ * and the lockup is announced once, correctly, as "RupaWorks".
  */
 const SIZES = {
-  sm: "text-xl",
-  md: "text-3xl",
-  lg: "text-5xl sm:text-6xl",
-  xl: "text-6xl sm:text-7xl lg:text-8xl",
+  sm: "text-lg sm:text-xl",
+  md: "text-2xl sm:text-3xl",
+  lg: "text-3xl sm:text-5xl md:text-6xl",
+  // Base step is deliberately modest: at 390px the lockup has to fit the
+  // column *and* leave the header room for the menu button.
+  xl: "text-[2.1rem] sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl",
 } as const;
 
 export function Logo({
@@ -31,7 +34,7 @@ export function Logo({
 }) {
   return (
     <span
-      className={`inline-flex items-center gap-1 font-display font-bold tracking-tight ${SIZES[size]} ${className}`}
+      className={`inline-flex max-w-full items-center gap-0.5 font-display font-bold leading-none tracking-tight text-lime ${SIZES[size]} ${className}`}
     >
       <Image
         src="/brand/logo-mark.png"
@@ -45,10 +48,7 @@ export function Logo({
         style={{ width: "1.05em", height: "1.05em" }}
         className="shrink-0"
       />
-      <span aria-hidden="true">
-        <span className="text-lime">upa</span>
-        <span className="text-cream">Works</span>
-      </span>
+      <CounterText aria-hidden="true">upaWorks</CounterText>
       <span className="sr-only">{site.name}</span>
     </span>
   );

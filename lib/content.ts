@@ -264,11 +264,10 @@ export const resourceLinks: Resource[] = [
 
 export const contact = {
   heading: "get in touch",
-  /** Placeholder — final content pending Alwin (PRD §11 Q1). */
   intro:
     "Interested in bringing RupaWorks to your school, or want to support what we do? Reach out.",
-  email: "hello@rupaworks.org",
-  pending: true,
+  email: "rupaworkss@gmail.com",
+  pending: false,
   formIntro:
     "Send us a message and we'll get back to you. Schools looking to host a workshop are especially welcome.",
 };

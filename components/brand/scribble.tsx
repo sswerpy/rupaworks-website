@@ -1,49 +1,33 @@
 /**
- * Loose ballpoint scribble tangles, taken from the real RupaWorks artwork in
- * `rupaworks assets/RW assets.pdf`.
+ * Rough painted brush marks from the real RupaWorks artwork, and the
+ * hand-drawn scroll-cue arrow. Each is ~6–10kB of path data, so they are
+ * served from `public/doodles/` and drawn as a CSS background rather than
+ * inlined — there is no <img> to announce and no layout shift.
  *
- * Each tangle is ~1,750 bezier points, so they live in `public/doodles/` rather
- * than being inlined — 60kB of path data has no business in the JS bundle for
- * pure decoration. They are drawn as a CSS background so there is no <img> to
- * announce, no request waterfall in the markup, and no layout shift; brand blue
- * is baked into the file, so tint them with an `opacity-*` class rather than
- * `text-*`.
- *
- * The source shapes are square, so give them a square-ish box.
+ * Brand lime is baked into the files, so tint them with `opacity-*`, not
+ * `text-*`. The shapes are square; give them a square box.
  */
 
-const TANGLES = {
-  1: "/doodles/scribble-1.svg",
-  2: "/doodles/scribble-2.svg",
-  3: "/doodles/scribble-3.svg",
+const MARKS = {
+  "star-a": "/doodles/brush-star-a.svg",
+  "star-b": "/doodles/brush-star-b.svg",
+  blob: "/doodles/brush-blob.svg",
 } as const;
 
-export function ScribbleTangle({
-  variant = 1,
+export type BrushMark = keyof typeof MARKS;
+
+export function BrushStar({
+  mark = "star-a",
   className = "",
 }: {
-  variant?: keyof typeof TANGLES;
+  mark?: BrushMark;
   className?: string;
 }) {
   return (
     <div
       aria-hidden="true"
       className={`bg-contain bg-center bg-no-repeat ${className}`}
-      style={{ backgroundImage: `url(${TANGLES[variant]})` }}
-    />
-  );
-}
-
-/**
- * The rough lime brush asterisk — heavier and more painterly than the vector
- * starburst, used where the reference has a big hand-painted mark.
- */
-export function BrushStar({ className = "" }: { className?: string }) {
-  return (
-    <div
-      aria-hidden="true"
-      className={`bg-contain bg-center bg-no-repeat ${className}`}
-      style={{ backgroundImage: "url(/doodles/brush-star.svg)" }}
+      style={{ backgroundImage: `url(${MARKS[mark]})` }}
     />
   );
 }

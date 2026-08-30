@@ -5,9 +5,9 @@ export function SiteFooter() {
   const links = socials.filter((s) => s.url);
 
   return (
-    <footer className="border-t border-cream/10 px-6 py-12">
+    <footer className="border-t border-cream/10 px-5 py-10 sm:px-6 sm:py-12">
       <div className="mx-auto flex max-w-6xl flex-col gap-8">
-        <div className="flex flex-col gap-8 sm:flex-row sm:justify-between">
+        <div className="flex flex-col gap-8 sm:flex-row sm:flex-wrap sm:justify-between">
           <div className="max-w-xs">
             <p className="font-display text-xl text-cream/90">
               {site.name} &mdash; {site.tagline}

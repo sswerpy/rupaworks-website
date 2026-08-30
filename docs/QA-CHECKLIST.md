@@ -5,7 +5,10 @@ Run through this after building each section, and again in full before deploying
 ## Visual / Brand
 - [ ] Uses only the defined CSS variable colors — no ad-hoc hex values in components
 - [ ] Display font is distinctive (not Inter/Roboto/Arial/system-ui)
-- [ ] Doodle/star-burst decorative elements present and on-brand, not generic
+- [ ] Doodle/star-burst decorative elements are the real extracted artwork, not generic shapes
+- [ ] A variety of marks is used — the same star repeated everywhere reads as stamped
+- [ ] Decorative marks don't collide with headings or the wordmark at any width
+- [ ] Section headings and the wordmark carry the orange counter discs; card titles and names do not
 - [ ] Grain/noise texture applied to navy backgrounds where appropriate
 
 ## Animation
@@ -26,7 +29,10 @@ Run through this after building each section, and again in full before deploying
 - [ ] Full keyboard navigation works (tab order matches visual order)
 
 ## Layout / Responsive
-- [ ] No horizontal scroll at 375px, 768px, 1024px, 1440px
+- [ ] No horizontal scroll at 320px, 390px, 768px, 1440px — check with
+      `node scripts/shot.mjs <url> mobile-sm mobile tablet desktop`, which reports
+      `scrollW > vw`. Do **not** trust `chrome --screenshot --window-size`: it
+      clamps to ~485px on Windows and crops the desktop layout instead.
 - [ ] Touch targets ≥44×44px with ≥8px spacing
 - [ ] No layout shift on image load (dimensions/containers reserved)
 - [ ] Tested in both portrait and landscape on mobile widths

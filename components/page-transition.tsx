@@ -1,31 +1,30 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
 import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
 
 /**
- * Route-entry animation. Keyed on the pathname so each navigation replays it.
+ * Route-entry animation: a short fade and rise when a new page arrives.
  *
- * Entry only, deliberately — App Router exit animations need the navigation
- * intercepted and the outgoing tree held alive, which is fragile and delays
- * the paint of the page the visitor actually asked for. A short fade+rise on
- * arrival gives the transition its softness at none of that cost.
+ * A CSS keyframe rather than a Framer Motion `initial`/`animate` pair, for the
+ * same reason as components/reveal.tsx — this element wraps *every page on the
+ * site*, so if the JS animation ever fails to run to completion the entire page
+ * is left at `opacity: 0`. `animation-fill-mode: backwards` keeps the hidden
+ * state inside the animation, so content is visible by default and the
+ * transition is purely additive.
+ *
+ * Keyed on the pathname so a navigation remounts the wrapper and replays it.
+ * Entry only: App Router exit animations need the navigation intercepted and
+ * the outgoing tree held alive, which delays painting the page the visitor
+ * actually asked for.
+ *
+ * Reduced motion is handled globally in app/globals.css.
  */
 export function PageTransition({ children }: { children: ReactNode }) {
-  const reduce = useReducedMotion();
   const pathname = usePathname();
-
-  if (reduce) return <>{children}</>;
-
   return (
-    <motion.div
-      key={pathname}
-      initial={{ opacity: 0, y: 8 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-    >
+    <div key={pathname} className="page-enter">
       {children}
-    </motion.div>
+    </div>
   );
 }

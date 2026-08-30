@@ -49,3 +49,6 @@ next-env.d.ts
 
 # scratch/working files from asset-generation scripts
 /scripts/_*
+
+# local screenshot output from scripts/shot.mjs
+scripts/_shots/

@@ -27,8 +27,8 @@ export function SiteHeader() {
           : "border-b border-transparent"
       }`}
     >
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-6 py-4">
-        <Link href="/" className="rounded" aria-label="RupaWorks, home">
+      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3 sm:px-6 sm:py-4">
+        <Link href="/" className="min-w-0 rounded" aria-label="RupaWorks, home">
           <Logo size="sm" />
         </Link>
         <SiteNav />

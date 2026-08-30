@@ -88,7 +88,10 @@ Dark navy background, lime/orange/sky-blue accent palette, hand-drawn scribble d
 
 ## 11. Open Questions (need Alwin's input before final polish)
 
-1. What should the Contact section actually contain — email only, or also Instagram/other socials? *(Form and email method are built; `contact.email` in `lib/content.ts` is still a placeholder, and `socials` ships with an empty URL so the footer renders nothing rather than an invented handle.)*
+1. ~~What should the Contact section contain?~~ **Resolved** — email is
+   rupaworkss@gmail.com and Instagram is [@rupa.works](https://www.instagram.com/rupa.works/);
+   both are live in the footer and on the contact page. The message form still
+   needs a Resend key to switch on.
 2. Do Fundraiser and Artist Spotlight event categories have real content yet, or should the filters ship with only Workshops populated (and the other two showing an empty state) for now?
 3. ~~Is there a clean, high-resolution logo file available?~~ **Resolved** — the mark was supplied in `rupaworks assets/RW assets.pdf` and is now used site-wide (`public/brand/logo-mark.png`). The wordmark is set in Cocomat Pro Bold, a commercial licence; the site uses Baloo 2 as a free stand-in.
 4. Is a custom domain planned, or is the default Vercel subdomain fine for now?

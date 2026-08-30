@@ -29,6 +29,23 @@ The supplied asset PDF contains the real brand files, extracted and installed:
   for display and **Figtree** for body. Licensing the originals and swapping the
   `@theme` font variables in `app/globals.css` is the only change needed for
   exact fidelity.
+- **Decorative artwork** — the blue scribble tangles, the lime spiky
+  star-bursts, the lime/sky/orange flower trio and the hand-drawn scroll-cue
+  arrow were all pulled out as **vector paths** from the PDF's content streams
+  (not traced, not redrawn). The tangles live in `public/doodles/` (~20kB each,
+  too large to inline); the star-burst and flowers are inlined in
+  `components/brand/starburst.tsx`.
+- **Exact brand colours**, read straight off the PDF's fill operators — these
+  replaced the eyedropped approximations in `app/globals.css`:
+
+  | Token | Was (eyedropped) | Is (from artwork) |
+  |---|---|---|
+  | lime | `#c4f000` | `#b8ff03` |
+  | sky | `#4fa8e0` | `#0693d3` |
+  | orange | `#f5893f` | `#f5763e` |
+
+  The navy scale was already within a shade of the artwork's `#172c47`, so it
+  was left alone.
 - The section-heading artwork in the PDF is live vector text, not images — the
   only raster layers behind it are near-transparent drop shadows. Headings on
   the site are therefore real text, which is better for search and screen
@@ -36,17 +53,23 @@ The supplied asset PDF contains the real brand files, extracted and installed:
 
 ## Photos
 
-`public/photos/` currently holds crops taken out of the reference screenshots by
-`scripts/extract-photos.mjs` — screenshot-grade stand-ins so the site is not
-empty. To replace them with originals, drop the files into `rupaworks assets/`
-and run `node scripts/import-assets.mjs`; see `rupaworks assets/README.md` for
-the filenames it expects.
+495 original workshop photographs were supplied in `rupaworks assets/`, one
+folder per workshop. The site uses eight of them, chosen by scoring every image
+for sharpness, exposure and aspect and then reviewing the top candidates per
+workshop against that workshop's description in `CONTENT.md`. The selection is
+recorded in `scripts/selected-photos.json` and applied by
+`npm run assets:import` — edit that file and re-run to change a pick.
 
-The hero photo could not be recovered from `reference/01-hero/hero-section.png`
-at all — the logo, scribbles and starbursts are composited on top of it, and the
-cleanest 500x281 window still measures 3.6% brand-colour pixels. The hero
-currently reuses a real workshop photo instead. **A clean original hero photo is
-still wanted.**
+Two gaps remain:
+
+- **SDN Sarijadi 179 – Workshop I (Feb. 4)** — that folder contains a single
+  video and no photographs, so this card still uses its reference-screenshot
+  crop. It is the only stand-in left on the site.
+- **The hero** uses a real classroom photo from the Oct. 1 workshop. The
+  original hero image could not be recovered from
+  `reference/01-hero/hero-section.png` at all — the logo, scribbles and
+  starbursts are composited on top of it, and the cleanest 500x281 window still
+  measures 3.6% brand-colour pixels.
 
 ## Status
 MVP scope per Alwin (supervisor): hero, past events showcase, contact info section (not yet captured in references), team, art resources. More reference images to follow.

@@ -53,7 +53,7 @@ export function PastEvents() {
     <section
       id="past-events"
       aria-labelledby="past-events-heading"
-      className="scroll-mt-20 px-6 py-16"
+      className="scroll-mt-20 px-5 py-12 sm:px-6 sm:py-16"
     >
       <div className="mx-auto max-w-5xl">
         <SectionHeading id="past-events-heading" title={pastEvents.heading}>
@@ -64,7 +64,7 @@ export function PastEvents() {
         <div
           role="group"
           aria-label="Filter events by category"
-          className="mt-10 flex flex-wrap gap-3"
+          className="mt-8 flex flex-wrap gap-2 sm:mt-10 sm:gap-3"
         >
           {eventCategories.map((cat) => {
             const isActive = cat.id === active;
@@ -74,7 +74,7 @@ export function PastEvents() {
                 type="button"
                 aria-pressed={isActive}
                 onClick={() => select(cat.id)}
-                className={`relative min-h-11 rounded-full px-6 py-2.5 font-display text-lg lowercase transition-colors ${
+                className={`relative min-h-11 rounded-full px-5 py-2.5 font-display text-base lowercase transition-colors sm:px-6 sm:text-lg ${
                   isActive
                     ? "text-navy"
                     : "bg-navy-700 text-orange hover:bg-navy-600"
@@ -99,27 +99,27 @@ export function PastEvents() {
         </div>
 
         {emptyNote ? (
-          <p className="mt-12 rounded-2xl border border-dashed border-cream/20 bg-navy-800/60 px-6 py-10 text-center text-cream/70">
+          <p className="mt-8 rounded-2xl sm:mt-12 border border-dashed border-cream/20 bg-navy-800/60 px-6 py-10 text-center text-cream/70">
             {emptyNote}
           </p>
         ) : (
-          <Reveal key={active} className="mt-12 flex flex-col gap-6">
+          <Reveal key={active} className="mt-8 flex flex-col gap-4 sm:mt-12 sm:gap-6">
             {shown.map((event) => (
               <RevealItem key={event.id}>
-                <article className="group grid gap-5 rounded-2xl border border-cream/10 bg-navy-800/70 p-5 transition-transform duration-300 hover:-translate-y-0.5 hover:border-lime/30 sm:grid-cols-[minmax(0,14rem)_1fr] sm:p-6">
+                <article className="group grid gap-4 rounded-2xl border border-cream/10 bg-navy-800/70 p-4 transition-transform duration-300 hover:-translate-y-0.5 hover:border-lime/30 sm:grid-cols-[minmax(0,13rem)_1fr] sm:gap-5 sm:p-6 lg:grid-cols-[minmax(0,15rem)_1fr]">
                   {event.image ? (
                     <div className="relative aspect-[492/283] overflow-hidden rounded-xl">
                       <Image
                         src={event.image}
                         alt={event.imageAlt ?? ""}
                         fill
-                        sizes="(min-width: 640px) 14rem, 100vw"
+                        sizes="(min-width: 1024px) 15rem, (min-width: 640px) 13rem, calc(100vw - 3rem)"
                         className="object-cover transition-transform duration-500 group-hover:scale-105"
                       />
                     </div>
                   ) : null}
                   <div className="flex flex-col gap-3">
-                    <h3 className="text-2xl text-lime sm:text-3xl">
+                    <h3 className="text-xl text-lime sm:text-2xl md:text-3xl">
                       {event.title}
                     </h3>
                     <div className="flex flex-wrap gap-x-5 gap-y-1 text-sm text-cream/70">
@@ -135,7 +135,7 @@ export function PastEvents() {
                         {event.location}
                       </span>
                     </div>
-                    <p className="text-cream/80">{event.description}</p>
+                    <p className="text-sm text-cream/80 sm:text-base">{event.description}</p>
                   </div>
                 </article>
               </RevealItem>
