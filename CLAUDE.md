@@ -37,12 +37,29 @@ Defined once in the `@theme` block of `app/globals.css` (as `--color-navy`, `--c
 > The original Canva artwork uses **Cocomat Pro Bold** (display), **WC Mano Negra Bta Bold** (the brush script tagline) and **Helvetica LT Pro** (body) — all commercial licences. The site ships **Baloo 2** and **Figtree** as free stand-ins. See `docs/REFERENCE-ASSETS.md`.
 
 **Orange counters are the brand signature.** Letters with an enclosed counter —
-o, e, p, a, g, b, d, q — carry an orange disc in that counter against lime type.
+o, e, p, a, g, b, d, q — carry an orange fill in that counter against lime type.
 Apply it with `<CounterText>` (`components/brand/counter-text.tsx`), and only on
 **section headings and the wordmark**: card titles and member names are plain
 lime in the reference, and peppering those would turn a signature into a tic.
-The disc geometry is tuned per letter for Baloo 2; changing the display font
-means re-tuning `COUNTERS`.
+
+The fill is painted *behind* the glyph (`-z-10` inside an `isolate`d letter box),
+so the letter itself masks it and only the counter shows. That is what makes it
+read as a filled letter rather than a circle stuck on top — and it means a fill
+can be drawn larger than the counter, since the glyph clips the overspill. Two
+constraints follow: the fill must stay inside the letter's outer silhouette, and
+it must not reach an open aperture (the `e` is the one to watch — everything
+below its crossbar is open, so its fill is an *ellipse* sitting on the bar, not
+a circle).
+
+The geometry is tuned per letter for Baloo 2. Changing the display font means
+re-tuning `COUNTERS`, and re-checking both extremes of scale: the hero lockup
+(~144px) and the header lockup (~18px).
+
+**Fluid type needs a real CSS rule, not an arbitrary class.** Tailwind's scanner
+silently drops a `text-[clamp(...)]` candidate, so the element falls back to its
+inherited size — which looks like the change simply did nothing, or made the
+text *smaller*. The hero wordmark uses `.logo-hero` in `globals.css` for exactly
+this reason.
 
 **Decorative marks are real artwork, not approximations.** The scribbles, star-bursts and flowers were extracted as vector paths from `rupaworks assets/RW assets.pdf`. Don't hand-draw replacements — if a new shape is needed, check the PDF first.
 

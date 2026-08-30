@@ -21,6 +21,13 @@ const SIZES = {
   // Base step is deliberately modest: at 390px the lockup has to fit the
   // column *and* leave the header room for the menu button.
   xl: "text-[2.1rem] sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl",
+  /**
+   * Hero lockup — 1.5x the `xl` step, defined as `.logo-hero` in globals.css.
+   * It has to be a real CSS rule: Tailwind's scanner drops a
+   * `text-[clamp(...)]` candidate, and the lockup silently falls back to its
+   * inherited size.
+   */
+  hero: "logo-hero",
 } as const;
 
 export function Logo({

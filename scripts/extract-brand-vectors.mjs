@@ -14,30 +14,43 @@
  * or a new shape is wanted. Add one by finding its object/path index in the
  * console listing and adding it to CHOSEN.
  *
- * Note: the big painterly 8-point burst (obj-27-p3) is deliberately left out —
- * it is ~46,000 bezier points and lands at 437kB, which is far too heavy for a
- * background flourish.
  */
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import zlib from "node:zlib";
+import sharp from "sharp";
 
 const PDF = "rupaworks assets/RW assets.pdf";
 const PUB = "public/doodles";
 const INLINE_OUT = "scripts/brand-vectors.json";
 
 /**
- * `file: true`  -> written to public/doodles (too much path data to inline)
  * `inline: true` -> collected into scripts/brand-vectors.json for the component
+ * `file: true`   -> written to public/doodles as SVG (too much path data to inline)
+ * `raster: N`    -> rasterised to an NxN webp with alpha. For the painterly
+ *                   burst on page 1: 46,500 bezier points is 437kB of path
+ *                   data, and it is a texture, not a crisp shape — a 900px
+ *                   webp is a twentieth of the size and indistinguishable.
+ *
+ * Shapes are keyed by the object that draws them; the page each object belongs
+ * to (matching the asset PDF's own page numbering) is noted for reference:
+ *   page 1 -> obj 27   page 2 -> obj 29   page 3 -> obj 31
+ *   page 4 -> obj 34   page 5 -> obj 36   page 8 -> obj 45
  */
 const CHOSEN = {
+  // page 1 — the big painterly burst
+  "brush-burst": { src: "obj-27-p3", raster: 900 },
+  // page 3 — clean spiky stars
   "star-spiky-a": { src: "obj-31-p3", inline: true },
   "star-spiky-b": { src: "obj-31-p2", inline: true },
-  "flower-lime": { src: "obj-45-p3", inline: true },
-  "flower-sky": { src: "obj-45-p2", inline: true },
-  "flower-orange": { src: "obj-45-p1", inline: true },
+  // page 5 — the flower trio
+  "flower-lime": { src: "obj-36-p2", inline: true },
+  "flower-sky": { src: "obj-36-p3", inline: true },
+  "flower-orange": { src: "obj-36-p1", inline: true },
+  // page 2 — rough brush marks
   "brush-star-a": { src: "obj-29-p4", file: true },
   "brush-star-b": { src: "obj-29-p6", file: true },
   "brush-blob": { src: "obj-29-p8", file: true },
+  // page 4 — the scroll-cue arrow
   "arrow-down": { src: "obj-34-p5", file: true },
 };
 
@@ -183,10 +196,20 @@ for (const [name, cfg] of Object.entries(CHOSEN)) {
   const precision = part.bbox.pts > 5000 ? 1 : 2;
   const d = normalise(part.d, part.bbox, precision);
 
-  if (cfg.file) {
-    const svg =
-      `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">` +
-      `<path d="${d}" fill="${part.fill}"/></svg>`;
+  const svg =
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">` +
+    `<path d="${d}" fill="${part.fill}"/></svg>`;
+
+  if (cfg.raster) {
+    const info = await sharp(Buffer.from(svg), { density: 300 })
+      .resize(cfg.raster, cfg.raster, {
+        fit: "contain",
+        background: { r: 0, g: 0, b: 0, alpha: 0 },
+      })
+      .webp({ quality: 90, alphaQuality: 90, effort: 6 })
+      .toFile(`${PUB}/${name}.webp`);
+    console.log(`  public/doodles/${name}.webp  ${cfg.raster}px  ${(info.size / 1024).toFixed(1)}kB  <- ${cfg.src}`);
+  } else if (cfg.file) {
     writeFileSync(`${PUB}/${name}.svg`, svg);
     console.log(`  public/doodles/${name}.svg  ${(svg.length / 1024).toFixed(1)}kB  <- ${cfg.src}`);
   } else {

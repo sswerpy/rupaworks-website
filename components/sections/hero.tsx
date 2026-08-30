@@ -11,8 +11,8 @@ import {
 } from "framer-motion";
 import { hero } from "@/lib/content";
 import { Logo } from "@/components/brand/logo";
-import { Starburst, Flower } from "@/components/brand/starburst";
-import { BrushStar, ArrowDoodle } from "@/components/brand/scribble";
+import { Starburst } from "@/components/brand/starburst";
+import { BrushStar, BrushBurst, ArrowDoodle } from "@/components/brand/scribble";
 
 /**
  * Landing hero: full-bleed workshop photo, logo lockup, tagline, scroll cue,
@@ -68,21 +68,14 @@ export function Hero() {
         style={reduce ? undefined : { y: slow }}
         className="pointer-events-none absolute inset-0"
       >
-        <Flower
-          tone="sky"
-          className="absolute left-[8%] top-[14%] size-8 opacity-50 sm:size-12"
-        />
+        <BrushBurst className="absolute -left-20 -top-16 size-48 opacity-20 sm:size-64 lg:-left-28 lg:size-[22rem]" />
         <BrushStar
           mark="blob"
           className="absolute -right-12 top-[3%] hidden size-36 opacity-25 md:block"
         />
-        <Flower
-          tone="lime"
-          className="absolute bottom-[10%] left-[16%] hidden size-10 opacity-40 sm:block"
-        />
         <Starburst
           variant="b"
-          className="absolute bottom-[6%] right-[8%] size-20 text-lime/40 sm:size-28"
+          className="absolute bottom-[7%] right-[26%] size-20 text-lime/70 sm:size-24"
         />
       </motion.div>
 
@@ -104,16 +97,13 @@ export function Hero() {
           mark="star-a"
           className="absolute bottom-[14%] left-[6%] size-14 opacity-80 sm:size-24"
         />
-        <Flower
-          tone="orange"
-          className="absolute right-[12%] top-[52%] size-8 opacity-60 sm:size-12"
-        />
+        <BrushBurst className="absolute -right-16 bottom-[18%] size-40 opacity-60 sm:size-52 lg:size-64" />
       </motion.div>
 
       <div className="relative mx-auto flex w-full max-w-4xl flex-col items-center gap-6 text-center sm:gap-8">
-        <Logo size="xl" priority />
+        <Logo size="hero" priority />
 
-        <p className="font-display text-xl text-orange sm:text-2xl md:text-3xl">
+        <p className="font-display text-2xl text-orange sm:text-3xl md:text-4xl lg:text-5xl">
           {hero.tagline}
         </p>
 

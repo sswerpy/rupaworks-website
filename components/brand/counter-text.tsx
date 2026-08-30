@@ -6,13 +6,28 @@ import { Fragment } from "react";
  * type. It appears on the wordmark and on every section heading in the Canva
  * original ("RupaWorks", "past events", "our team").
  *
+ * Each disc is painted *behind* its letter, so the glyph itself masks it and
+ * only the enclosed counter shows through — the letter reads as filled with
+ * orange rather than as having a circle stuck on top of it. That means a disc
+ * can be drawn larger than the counter and still look exact: the lime glyph
+ * covers the overspill, as long as the disc stays inside the letter's outer
+ * silhouette. (`isolate` keeps the negative z-index inside the letter instead
+ * of dropping it behind the page.)
+ *
  * The original is set in Cocomat Pro with the discs drawn by hand. Here the
  * type is Baloo 2, so each disc is placed per letter:
  *
- *   cy  the counter's centre, measured up from the baseline
- *   r   its radius — sized to nearly fill the counter, as in the reference
- *   dx  a nudge for letters whose bowl sits off the glyph's centre; the stem
- *       of a p or b pushes its bowl sideways
+ *   cy      the counter's centre, measured up from the baseline
+ *   r       its radius — oversized to fill the counter completely, but kept
+ *           inside the glyph's outer edge so no orange escapes around it
+ *   ry      an optional separate vertical radius, making the fill an ellipse.
+ *           The `e` needs this: its counter is much wider than it is tall, so
+ *           a circle either fails to reach the sides or spills under the
+ *           crossbar and out through the open aperture below. The reference
+ *           renders it as a dome, which is what an ellipse clipped by the
+ *           crossbar produces.
+ *   dx      a nudge for letters whose bowl sits off the glyph's centre; the
+ *           stem of a p or b pushes its bowl sideways
  *
  * All in `em`, so the discs scale with the type at every breakpoint.
  *
@@ -29,15 +44,20 @@ import { Fragment } from "react";
 /** Baloo 2's descent, as a fraction of the em box. */
 const DESCENT = 0.2;
 
-const COUNTERS: Record<string, { cy: number; r: number; dx: number }> = {
-  o: { cy: 0.25, r: 0.15, dx: 0 },
-  e: { cy: 0.29, r: 0.115, dx: 0.005 },
-  a: { cy: 0.19, r: 0.13, dx: -0.015 },
-  p: { cy: 0.25, r: 0.145, dx: 0.02 },
-  g: { cy: 0.25, r: 0.135, dx: 0 },
-  b: { cy: 0.25, r: 0.145, dx: 0.02 },
-  d: { cy: 0.25, r: 0.145, dx: -0.02 },
-  q: { cy: 0.25, r: 0.145, dx: -0.02 },
+const COUNTERS: Record<
+  string,
+  { cy: number; r: number; ry?: number; dx: number }
+> = {
+  o: { cy: 0.25, r: 0.185, dx: 0 },
+  // Wide and shallow, and sitting on the crossbar: everything below the bar is
+  // open to the aperture, so the fill must not reach down past it.
+  e: { cy: 0.385, r: 0.16, ry: 0.09, dx: 0.005 },
+  a: { cy: 0.185, r: 0.15, dx: -0.015 },
+  p: { cy: 0.25, r: 0.175, dx: 0.02 },
+  g: { cy: 0.25, r: 0.16, dx: 0 },
+  b: { cy: 0.25, r: 0.175, dx: 0.02 },
+  d: { cy: 0.25, r: 0.175, dx: -0.02 },
+  q: { cy: 0.25, r: 0.175, dx: -0.02 },
 };
 
 export function CounterText({
@@ -55,19 +75,19 @@ export function CounterText({
         const spec = COUNTERS[char];
         if (!spec) return <Fragment key={i}>{char}</Fragment>;
         return (
-          <span key={i} className="relative inline-block leading-none">
-            {char}
+          <span key={i} className="relative isolate inline-block leading-none">
             <span
               aria-hidden="true"
-              className="pointer-events-none absolute rounded-full bg-orange"
+              className="pointer-events-none absolute -z-10 rounded-[50%] bg-orange"
               style={{
                 width: `${spec.r * 2}em`,
-                height: `${spec.r * 2}em`,
-                bottom: `${DESCENT + spec.cy - spec.r}em`,
+                height: `${(spec.ry ?? spec.r) * 2}em`,
+                bottom: `${DESCENT + spec.cy - (spec.ry ?? spec.r)}em`,
                 left: `calc(50% + ${spec.dx}em)`,
                 transform: "translateX(-50%)",
               }}
             />
+            {char}
           </span>
         );
       })}

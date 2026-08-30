@@ -29,12 +29,29 @@ The supplied asset PDF contains the real brand files, extracted and installed:
   for display and **Figtree** for body. Licensing the originals and swapping the
   `@theme` font variables in `app/globals.css` is the only change needed for
   exact fidelity.
-- **Decorative artwork** — the blue scribble tangles, the lime spiky
-  star-bursts, the lime/sky/orange flower trio and the hand-drawn scroll-cue
-  arrow were all pulled out as **vector paths** from the PDF's content streams
-  (not traced, not redrawn). The tangles live in `public/doodles/` (~20kB each,
-  too large to inline); the star-burst and flowers are inlined in
-  `components/brand/starburst.tsx`.
+- **Decorative artwork** — pulled out as **vector paths** from the PDF's content
+  streams (not traced, not redrawn) by `scripts/extract-brand-vectors.mjs`.
+  Which shape sits on which page of the asset PDF, established by walking the
+  page tree:
+
+  | Asset page | Object | Shapes | Where they end up |
+  |---|---|---|---|
+  | 1 | 27 | Big painterly star-burst | `public/doodles/brush-burst.webp` |
+  | 2 | 29 | Three rough brush marks | `public/doodles/brush-star-a/-b/-blob.svg` |
+  | 3 | 31 | Two clean spiky star-bursts | inlined in `components/brand/starburst.tsx` |
+  | 4 | 34 | Hand-drawn scroll-cue arrow | `public/doodles/arrow-down.svg` |
+  | 5 | 36 | Lime/sky/orange flower trio | inlined in `components/brand/starburst.tsx` |
+  | 8 | 45 | A duplicate of the page-5 trio | unused |
+
+  The page-1 burst is **rasterised**, not kept as a path: at ~46,500 bezier
+  points it is 437kB as SVG, and it reads as a texture rather than a crisp
+  shape, so a 900px WebP at 86kB is indistinguishable and a fifth the weight.
+  The `raster: N` option in the extractor handles this.
+
+  **Placement:** the burst and brush marks (pages 1–2) carry the hero and the
+  inner-page backgrounds; the spiky stars (page 3) are the lighter accent; the
+  flower trio (page 5) appears *only* beside section headings, as in the
+  reference. Don't scatter flowers in backgrounds — that was explicitly undone.
 - **Exact brand colours**, read straight off the PDF's fill operators — these
   replaced the eyedropped approximations in `app/globals.css`:
 

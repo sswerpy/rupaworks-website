@@ -32,6 +32,21 @@ export function BrushStar({
   );
 }
 
+/**
+ * The big painterly star-burst from asset page 1. Rasterised rather than
+ * inlined: it is ~46,500 bezier points (437kB as SVG) and reads as a texture,
+ * so a 900px webp at 86kB is indistinguishable and a twentieth of the weight.
+ */
+export function BrushBurst({ className = "" }: { className?: string }) {
+  return (
+    <div
+      aria-hidden="true"
+      className={`bg-contain bg-center bg-no-repeat ${className}`}
+      style={{ backgroundImage: "url(/doodles/brush-burst.webp)" }}
+    />
+  );
+}
+
 /** Hand-drawn down arrow from the original scroll cue. */
 export function ArrowDoodle({ className = "" }: { className?: string }) {
   return (
