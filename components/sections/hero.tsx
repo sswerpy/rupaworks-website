@@ -10,6 +10,7 @@ import {
   useReducedMotion,
 } from "framer-motion";
 import { hero } from "@/lib/content";
+import { tagline } from "@/components/brand/wordmark-paths";
 import { Logo } from "@/components/brand/logo";
 import { Starburst } from "@/components/brand/starburst";
 import { BrushStar, BrushBurst, ArrowDoodle } from "@/components/brand/scribble";
@@ -69,6 +70,18 @@ export function Hero() {
         className="pointer-events-none absolute inset-0"
       >
         <BrushBurst className="absolute -left-20 -top-16 size-48 opacity-20 sm:size-64 lg:-left-28 lg:size-[22rem]" />
+        <Starburst
+          variant="a"
+          className="absolute left-[38%] top-[6%] size-10 text-lime/30 sm:size-14"
+        />
+        <Starburst
+          variant="b"
+          className="absolute bottom-[30%] left-[2%] hidden size-14 text-lime/30 sm:block sm:size-20"
+        />
+        <BrushStar
+          mark="star-b"
+          className="absolute right-[30%] top-[4%] hidden size-16 opacity-25 sm:block sm:size-20"
+        />
         <BrushStar
           mark="blob"
           className="absolute -right-12 top-[3%] hidden size-36 opacity-25 md:block"
@@ -98,14 +111,34 @@ export function Hero() {
           className="absolute bottom-[14%] left-[6%] size-14 opacity-80 sm:size-24"
         />
         <BrushBurst className="absolute -right-16 bottom-[18%] size-40 opacity-60 sm:size-52 lg:size-64" />
+        <Starburst
+          variant="a"
+          className="absolute bottom-[26%] left-[26%] size-10 text-lime/60 sm:size-12"
+        />
+        <Starburst
+          variant="b"
+          className="absolute right-[36%] top-[9%] size-9 text-lime/50 sm:size-12"
+        />
+        <BrushStar
+          mark="star-b"
+          className="absolute right-[4%] top-[44%] size-12 opacity-60 sm:size-16"
+        />
       </motion.div>
 
       <div className="relative mx-auto flex w-full max-w-4xl flex-col items-center gap-6 text-center sm:gap-8">
         <Logo size="hero" priority />
 
-        <p className="font-display text-2xl text-orange sm:text-3xl md:text-4xl lg:text-5xl">
-          {hero.tagline}
-        </p>
+        {/* The tagline is set in WC Mano Negra Bta Bold, another commercial
+            licence, so it ships as outlines rather than a webfont. */}
+        <div
+          role="img"
+          aria-label={tagline.text}
+          className="w-[min(78%,34rem)] bg-contain bg-center bg-no-repeat"
+          style={{
+            backgroundImage: `url(${tagline.src})`,
+            aspectRatio: String(tagline.aspect),
+          }}
+        />
 
         <Link
           href="/events"

@@ -19,8 +19,8 @@ export default function NotFound() {
         <p className="font-mono text-sm text-sky">404</p>
         <SectionHeading title="nothing here">
           <p>
-            That page doesn&rsquo;t exist &mdash; it may have moved since you
-            last visited. Here&rsquo;s everything that does:
+            That page doesn&rsquo;t exist. It may have moved since you last
+            visited. Here&rsquo;s everything that does:
           </p>
         </SectionHeading>
 

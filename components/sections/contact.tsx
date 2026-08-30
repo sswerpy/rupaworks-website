@@ -27,26 +27,7 @@ export function Contact() {
           <div>
             <p className="mb-8 max-w-xl text-cream/75">{contact.formIntro}</p>
 
-            {emailConfigured ? (
-              <ContactForm fallbackEmail={contact.email} />
-            ) : (
-              <div className="flex max-w-xl flex-col gap-4 rounded-2xl border border-dashed border-cream/20 bg-navy-800/60 px-6 py-8">
-                <p className="text-cream/80">
-                  The message form isn&rsquo;t switched on yet. In the meantime,
-                  email us directly &mdash; we read everything that comes in.
-                </p>
-                <a
-                  href={`mailto:${contact.email}`}
-                  className="inline-flex min-h-11 w-fit max-w-full items-center gap-3 rounded-full bg-lime px-5 py-3 font-display text-base text-navy transition-transform hover:-translate-y-0.5 sm:px-6 sm:text-lg"
-                >
-                  <Mail className="size-5" aria-hidden="true" />
-                  {contact.email}
-                </a>
-                <p className="font-mono text-xs text-cream/40">
-                  Set RESEND_API_KEY to enable the form &mdash; see .env.example.
-                </p>
-              </div>
-            )}
+            <ContactForm emailConfigured={emailConfigured} />
           </div>
 
           <aside className="flex flex-col gap-6 text-cream/75">
@@ -91,8 +72,7 @@ export function Contact() {
 
             {contact.pending ? (
               <p className="font-mono text-xs text-cream/40">
-                Placeholder address &mdash; final contact details pending
-                (PRD §11 Q1).
+                Placeholder address. Final contact details pending (PRD §11 Q1).
               </p>
             ) : null}
           </aside>

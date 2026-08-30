@@ -1,5 +1,12 @@
 import Link from "next/link";
-import { site, nav, contact, socials } from "@/lib/content";
+import {
+  site,
+  nav,
+  contact,
+  socials,
+  siteCredit,
+  runningSince,
+} from "@/lib/content";
 
 export function SiteFooter() {
   const links = socials.filter((s) => s.url);
@@ -10,11 +17,11 @@ export function SiteFooter() {
         <div className="flex flex-col gap-8 sm:flex-row sm:flex-wrap sm:justify-between">
           <div className="max-w-xs">
             <p className="font-display text-xl text-cream/90">
-              {site.name} &mdash; {site.tagline}
+              {site.name}, {site.tagline}
             </p>
             <p className="mt-2 text-sm text-cream/50">
               {site.locality}, {site.country} &middot; a youth-run art-education
-              initiative
+              initiative, running since {runningSince}
             </p>
           </div>
 
@@ -54,9 +61,22 @@ export function SiteFooter() {
           </div>
         </div>
 
-        <p className="border-t border-cream/10 pt-6 text-sm text-cream/40">
-          &copy; {new Date().getFullYear()} {site.name}
-        </p>
+        <div className="flex flex-col gap-1 border-t border-cream/10 pt-6 text-sm text-cream/40 sm:flex-row sm:items-center sm:justify-between">
+          <p>
+            &copy; {new Date().getFullYear()} {site.name}
+          </p>
+          <p>
+            {siteCredit.prefix}{" "}
+            <a
+              href={siteCredit.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-cream/60 underline underline-offset-4 transition-colors hover:text-lime"
+            >
+              {siteCredit.handle}
+            </a>
+          </p>
+        </div>
       </div>
     </footer>
   );

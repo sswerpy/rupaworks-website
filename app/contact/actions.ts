@@ -8,7 +8,7 @@ export interface ContactState {
   /** Field-level errors, keyed by input name. */
   errors?: Partial<Record<"name" | "email" | "message", string>>;
   /** Echoed back so a failed submit doesn't wipe what was typed. */
-  values?: { name: string; email: string; message: string };
+  values?: { role: string; name: string; email: string; message: string };
 }
 
 export const initialContactState: ContactState = { ok: false };
@@ -51,6 +51,7 @@ export async function submitContact(
   if (formData.get("website")) return { ok: true, message: "Thanks — we'll be in touch." };
 
   const values = {
+    role: String(formData.get("role") ?? ""),
     name: String(formData.get("name") ?? ""),
     email: String(formData.get("email") ?? ""),
     message: String(formData.get("message") ?? ""),

@@ -82,6 +82,32 @@ h1, h2, h3, h4 {
 }
 
 /* ------------------------------------------------------------------ *
+ *  Scroll-progress brush strip.
+ *
+ *  The bar is the real brush artwork from `rupaworks assets/progress bar/`,
+ *  repeated sideways to span any viewport (`repeat-x` + `mask-size: auto 100%`,
+ *  so the tile is sized off the bar's height and the count falls out of the
+ *  width). The asset is mirror-tiled at build time, so every seam matches.
+ *
+ *  Applied as a MASK over a token-coloured background rather than as a
+ *  coloured image: the lime stays `--color-lime` (the supplied PNG is #bdff00,
+ *  a near-miss), and a browser without mask support falls back to a plain lime
+ *  bar — the exact behaviour this replaced. Built by
+ *  `node scripts/build-progress-bar.mjs`.
+ * ------------------------------------------------------------------ */
+.progress-brush {
+  background-color: var(--color-lime);
+  -webkit-mask-image: url("/doodles/progress-bar.png");
+  mask-image: url("/doodles/progress-bar.png");
+  -webkit-mask-repeat: repeat-x;
+  mask-repeat: repeat-x;
+  -webkit-mask-size: auto 100%;
+  mask-size: auto 100%;
+  -webkit-mask-position: left center;
+  mask-position: left center;
+}
+
+/* ------------------------------------------------------------------ *
  *  Hero wordmark size — 1.5x the standard `xl` lockup step.
  *
  *  Written as a real rule rather than a Tailwind arbitrary value: a

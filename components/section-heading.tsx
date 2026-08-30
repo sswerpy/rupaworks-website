@@ -1,12 +1,13 @@
 import type { ReactNode } from "react";
-import Image from "next/image";
 import { StarburstTrio } from "@/components/brand/starburst";
 import { CounterText } from "@/components/brand/counter-text";
 
 /**
- * Shared section heading, matching the Canva reference: the brand mark, the
- * title in lowercase lime with orange counters, then the lime/sky/orange
- * flower trio — "✱ past events ✱ ✱ ✱".
+ * Shared section heading: the title in lowercase lime with orange counters,
+ * then the lime/sky/orange flower trio.
+ *
+ * No logo mark here. It sits in the header on every page already, so repeating
+ * it beside each heading was redundant.
  */
 export function SectionHeading({
   id,
@@ -23,15 +24,6 @@ export function SectionHeading({
         id={id}
         className="flex flex-wrap items-center gap-x-3 gap-y-2 text-3xl text-lime sm:gap-x-4 sm:text-4xl md:text-5xl"
       >
-        <Image
-          src="/brand/logo-mark.png"
-          alt=""
-          aria-hidden="true"
-          width={80}
-          height={80}
-          className="shrink-0"
-          style={{ width: "1.1em", height: "1.1em" }}
-        />
         <CounterText className="lowercase">{title}</CounterText>
         <StarburstTrio />
       </h2>

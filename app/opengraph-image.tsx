@@ -3,7 +3,7 @@ import { join } from "node:path";
 import { ImageResponse } from "next/og";
 import { site } from "@/lib/content";
 
-export const alt = `${site.name} — ${site.tagline}`;
+export const alt = `${site.name}: ${site.tagline}`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -92,7 +92,7 @@ export default async function Image() {
             maxWidth: 900,
           }}
         >
-          Free art workshops for students, run by students — {site.locality},{" "}
+          Free art workshops for students, run by students. {site.locality},{" "}
           {site.country}
         </div>
       </div>

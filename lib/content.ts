@@ -166,8 +166,8 @@ export const emptyCategoryNote: Record<
   string
 > = {
   fundraisers:
-    "We're putting our fundraiser highlights together — check back soon.",
-  "artist-spotlight": "Artist spotlights are on the way — check back soon.",
+    "We're putting our fundraiser highlights together. Check back soon.",
+  "artist-spotlight": "Artist spotlights are on the way. Check back soon.",
 };
 
 /**
@@ -178,6 +178,29 @@ export const emptyCategoryNote: Record<
 export const partnerSchools = [
   "Sekolah Rakyat Menengah Pertama 11",
   "SDN Sarijadi 179",
+];
+
+/** Year of the earliest event. Shown in the footer, not in the hero figures. */
+export const runningSince = Math.min(
+  ...events.map((e) => Number(e.date.split(".")[2])),
+);
+
+/**
+ * The figures under the hero.
+ *
+ * The workshop and partner counts are derived from the event data so they
+ * cannot drift as workshops are added. The reach, event and vision figures are
+ * supplied by RupaWorks and are not calculable from anything in this repo.
+ */
+export const impactStats: { value: string; label: string }[] = [
+  { value: "10,000+", label: "youth reached" },
+  { value: "15+", label: "events" },
+  {
+    value: String(events.filter((e) => e.category === "workshops").length),
+    label: "workshops run",
+  },
+  { value: String(partnerSchools.length), label: "partner schools" },
+  { value: "1", label: "core vision" },
 ];
 
 /* ------------------------------------------------------------------ */
@@ -269,7 +292,30 @@ export const contact = {
   email: "rupaworkss@gmail.com",
   pending: false,
   formIntro:
-    "Send us a message and we'll get back to you. Schools looking to host a workshop are especially welcome.",
+    "A few quick questions and we'll get back to you by email. Schools looking to host a workshop are especially welcome.",
+  /** The questions, phrased as questions rather than bare field labels. */
+  questions: {
+    role: {
+      label: "First up, who are we speaking with?",
+      options: [
+        "A school interested in a workshop",
+        "A parent or student",
+        "A potential partner or sponsor",
+        "Someone who wants to volunteer",
+        "Something else",
+      ],
+    },
+    name: { label: "What's your name?", placeholder: "Your name" },
+    email: {
+      label: "Where should we reply?",
+      placeholder: "you@example.com",
+    },
+    message: {
+      label: "What would you like to ask us?",
+      placeholder:
+        "Tell us about your school, your class, or whatever you'd like to know.",
+    },
+  },
 };
 
 /** Social profiles. An entry with an empty `url` renders nothing. */
@@ -280,6 +326,13 @@ export const socials: { label: string; handle?: string; url: string }[] = [
     url: "https://www.instagram.com/rupa.works/",
   },
 ];
+
+/** Site credit, shown beside the copyright line in the footer. */
+export const siteCredit = {
+  prefix: "Website by",
+  handle: "@nathan.sast",
+  url: "https://www.instagram.com/nathan.sast/",
+};
 
 /* ------------------------------------------------------------------ */
 
