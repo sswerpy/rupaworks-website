@@ -25,10 +25,28 @@ The supplied asset PDF contains the real brand files, extracted and installed:
   - `WC Mano Negra Bta Bold` — the brush script in "inspiring creative youth."
   - `Helvetica LT Pro` — body
 
-  All three are commercial licences. The site ships free stand-ins: **Baloo 2**
-  for display and **Figtree** for body. Licensing the originals and swapping the
-  `@theme` font variables in `app/globals.css` is the only change needed for
-  exact fidelity.
+  All three are commercial licences, so none ship as webfonts. **Baloo 2** stands
+  in for section headings and **Figtree** for body copy.
+
+  The wordmark and tagline are the exception: `scripts/extract-brand-type.mjs`
+  reads the embedded Cocomat Pro Bold and WC Mano Negra Bta Bold subsets
+  directly and converts them to SVG path outlines — the same thing a designer
+  means by "convert to outlines" in Illustrator. The font program never leaves
+  this machine; what ships is artwork of RupaWorks' own lockup, not a font
+  file. Output: `components/brand/wordmark-paths.ts` (wordmark, inlined — it's
+  small and it's LCP content) and `public/brand/tagline.svg` (tagline, ~29kB,
+  served as a file). Wired into `components/brand/logo.tsx` and
+  `components/sections/hero.tsx`.
+
+  This only works because the embedded subsets happen to contain every glyph
+  each string needs (`upaWorks` and `inspiring creative youth.`) — a PDF only
+  embeds the glyphs it used, so this approach can't render arbitrary text.
+  Section headings therefore stay in Baloo 2.
+
+  The wordmark's counters (the *o*, *p*, *a* fills) come out exact for free:
+  they're the glyphs' real inner contours. Section headings can't do this —
+  they're live Baloo 2 text — so `components/brand/counter-text.tsx`
+  approximates the same look with a positioned disc per letter.
 - **Decorative artwork** — pulled out as **vector paths** from the PDF's content
   streams (not traced, not redrawn) by `scripts/extract-brand-vectors.mjs`.
   Which shape sits on which page of the asset PDF, established by walking the

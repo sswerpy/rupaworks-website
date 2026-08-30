@@ -250,36 +250,36 @@ export const resourceLinks: Resource[] = [
     name: "RupaWorks Slidedecks & Other",
     description:
       "The Google Drive comprising our past slidedecks and other lesson tools.",
-    url: "#",
+    url: "https://drive.google.com/drive/folders/14GWVNFm3KqInfoWwnWJIw6MNNC9qMAHX",
   },
   {
     name: "Sinix Design",
     description:
       "Useful videos on design theory, as well as comprehensive anatomy and painting tips.",
-    url: "#",
+    url: "https://www.youtube.com/@sinixdesign/videos",
   },
   {
     name: "Proko",
     description:
       "High-quality art instruction, especially in building art fundamentals and structure in your art.",
-    url: "#",
+    url: "https://www.youtube.com/@ProkoTV/videos",
   },
   {
     name: "NMA Figure Drawing References",
     description: "Playlist of timed figure drawing references to practice with.",
-    url: "#",
+    url: "https://www.youtube.com/playlist?list=PL7EWYwaF6E-FZ8JiBlz2tF1DQUCw-GCmn",
   },
   {
     name: "Line of Action",
     description:
       "A website providing art practice tools, including customizable figure drawing sessions.",
-    url: "#",
+    url: "https://line-of-action.com/",
   },
   {
     name: "Winged Canvas",
     description:
       "Art channel that covers a variety of more specific topics to help improve more unique aspects of your craft.",
-    url: "#",
+    url: "https://www.youtube.com/@wingedcanvas/videos",
   },
 ];
 

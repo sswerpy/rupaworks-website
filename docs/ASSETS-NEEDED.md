@@ -36,22 +36,20 @@ works well. A photo chosen *for* the hero — wide, with calm space in the middl
 for the wordmark — would be better. The original Canva hero image can't be
 reused: the logo and artwork are baked into it.
 
-### 5. Fonts — P2
-
-Identified from the PDF, no guessing needed:
+### 5. Body font — P2
 
 | Role | Original | Shipping instead |
 |---|---|---|
-| Display / headings / wordmark | **Cocomat Pro Bold** | Baloo 2 |
-| Tagline brush script | **WC Mano Negra Bta Bold** | Baloo 2 (no script substitute) |
 | Body | **Helvetica LT Pro** | Figtree |
 
-All three are commercial licences. If RupaWorks licenses them, drop the
-`.woff2` files into `public/fonts/` — the swap is a few lines in
-`app/layout.tsx` plus the `@theme` block in `app/globals.css`.
+Commercial licence. If RupaWorks licenses it, drop the `.woff2` files into
+`public/fonts/` and update the `@theme` block in `app/globals.css`.
 
-The tagline is the most visible gap: *"inspiring creative youth."* is a brush
-script in the original and currently renders in the rounded display face.
+**Resolved for the wordmark and tagline** — the embedded Cocomat Pro Bold and
+WC Mano Negra Bta Bold subsets in the asset PDF were converted to SVG outlines
+(`scripts/extract-brand-type.mjs`), so the hero and header lockup now render in
+the actual brand typefaces, not a substitute. Headings elsewhere still use
+Baloo 2, since the embedded subsets only contain the glyphs the PDF used.
 
 ### 6. Team headshots — P3
 
@@ -85,3 +83,6 @@ site uses. Vector would be cleaner and smaller.
   in the footer and on the contact page.
 - **Contact email** — rupaworkss@gmail.com, live on the contact page and in the
   footer. The "placeholder" notice is gone.
+- **Wordmark and tagline typefaces** — Cocomat Pro Bold and WC Mano Negra Bta
+  Bold, converted to outlines from the subsets embedded in the asset PDF. See
+  `docs/REFERENCE-ASSETS.md`.

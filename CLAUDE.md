@@ -34,7 +34,11 @@ Defined once in the `@theme` block of `app/globals.css` (as `--color-navy`, `--c
 
 **Typography:** Display font must be rounded/characterful (matches the bubbly logo wordmark) — explicitly avoid Inter, Roboto, Arial, or system-ui as the heading font. Body font should be clean and highly legible, 16px minimum base size.
 
-> The original Canva artwork uses **Cocomat Pro Bold** (display), **WC Mano Negra Bta Bold** (the brush script tagline) and **Helvetica LT Pro** (body) — all commercial licences. The site ships **Baloo 2** and **Figtree** as free stand-ins. See `docs/REFERENCE-ASSETS.md`.
+> The original Canva artwork uses **Cocomat Pro Bold** (display), **WC Mano Negra Bta Bold** (the brush script tagline) and **Helvetica LT Pro** (body) — all commercial licences, embedded as TrueType subsets in `rupaworks assets/RW assets.pdf`.
+>
+> The wordmark and tagline use the **real fonts**, not a stand-in: `scripts/extract-brand-type.mjs` reads the embedded subsets and converts them to SVG outlines (a font converted to paths, not a webfont — the program never leaves this machine). The wordmark lives inline in `components/brand/wordmark-paths.ts` (generated, do not hand-edit); the tagline is `public/brand/tagline.svg`. Both are wired in `components/brand/logo.tsx` and `components/sections/hero.tsx`.
+>
+> Section headings still use **Baloo 2**: the embedded Cocomat subset only contains the glyphs the PDF happened to use (no `g`, `i`, `h`, `d`), so it cannot render arbitrary text — and headings need to stay live text for search and screen readers regardless.
 
 **Orange counters are the brand signature.** Letters with an enclosed counter —
 o, e, p, a, g, b, d, q — carry an orange fill in that counter against lime type.
@@ -50,6 +54,10 @@ constraints follow: the fill must stay inside the letter's outer silhouette, and
 it must not reach an open aperture (the `e` is the one to watch — everything
 below its crossbar is open, so its fill is an *ellipse* sitting on the bar, not
 a circle).
+
+This approximation is only needed for Baloo 2 headings. The wordmark doesn't
+need it at all — its counters are the real glyph contours from the Cocomat
+outlines (see the font note above), so they're exact by construction.
 
 The geometry is tuned per letter for Baloo 2. Changing the display font means
 re-tuning `COUNTERS`, and re-checking both extremes of scale: the hero lockup
@@ -78,6 +86,7 @@ Full spec (what to build, what to explicitly skip, and why): `docs/ANIMATION-SPE
 ## Code Conventions
 
 - Content lives in typed data files (`lib/content.ts`) — components read from these, never hardcode event/team/link data inline in JSX. This keeps future content updates a data-file edit, not a component rewrite. The route table lives there too (`nav`), so adding a page updates the header, footer, home teasers and sitemap at once.
+- **No em dashes in user-visible copy.** Use a period, comma, or colon instead. This applies to `lib/content.ts` and any hardcoded JSX string — not to code comments, which are not the website.
 - **Never invent a fact to fill a slot.** Missing URLs stay `#` and render a "link pending" note; the Instagram handle stays empty and the footer renders nothing; there is no student-reach figure because none was ever supplied. A visible placeholder is always better than a plausible fabrication.
 - Navigation is real routing (`next/link`), not in-page anchors. Anything reading `nav` gets this for free.
 - Every animated property must be `transform`/`opacity` only — never animate `width`/`height`/`top`/`left` (kills scroll performance).

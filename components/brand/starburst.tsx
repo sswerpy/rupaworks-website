@@ -47,31 +47,51 @@ const FLOWER_FILL = {
 
 export type FlowerTone = keyof typeof FLOWERS;
 
-/** A single eight-petal flower burst. */
+/** A single eight-petal flower burst. `spinSeconds` drives the slow rotation
+ *  used by `StarburstTrio` — a plain `Flower` elsewhere stays still. */
 export function Flower({
   tone,
   className = "",
+  spinSeconds,
 }: {
   tone: FlowerTone;
   className?: string;
+  spinSeconds?: number;
 }) {
   return (
-    <svg viewBox="0 0 100 100" aria-hidden="true" className={className}>
+    <svg
+      viewBox="0 0 100 100"
+      aria-hidden="true"
+      className={className}
+      style={
+        spinSeconds
+          ? {
+              transformOrigin: "50% 50%",
+              animation: `brand-spin ${spinSeconds}s linear infinite`,
+            }
+          : undefined
+      }
+    >
       <path fill={FLOWER_FILL[tone]} d={FLOWERS[tone]} />
     </svg>
   );
 }
 
-/** The lime / sky / orange trio that sits beside every section heading. */
+/**
+ * The lime / sky / orange trio that sits beside every section heading and in
+ * the hero. Each flower spins clockwise ("to the right") on its own, very
+ * slow, independent cycle — 46s / 58s / 70s — so the three never visibly
+ * sync up. See `@keyframes brand-spin` in app/globals.css.
+ */
 export function StarburstTrio({ className = "" }: { className?: string }) {
   return (
     <span
       className={`inline-flex shrink-0 items-center gap-1.5 sm:gap-2 ${className}`}
       aria-hidden="true"
     >
-      <Flower tone="lime" className="size-5 sm:size-6" />
-      <Flower tone="sky" className="size-5 sm:size-6" />
-      <Flower tone="orange" className="size-5 sm:size-6" />
+      <Flower tone="lime" className="size-5 sm:size-6" spinSeconds={46} />
+      <Flower tone="sky" className="size-5 sm:size-6" spinSeconds={58} />
+      <Flower tone="orange" className="size-5 sm:size-6" spinSeconds={70} />
     </span>
   );
 }

@@ -108,19 +108,32 @@ h1, h2, h3, h4 {
 }
 
 /* ------------------------------------------------------------------ *
- *  Hero wordmark size — 1.5x the standard `xl` lockup step.
+ *  Hero wordmark size — 1.125x the standard `xl` lockup step.
  *
  *  Written as a real rule rather than a Tailwind arbitrary value: a
  *  `text-[clamp(...)]` candidate is silently dropped by the scanner, which
  *  leaves the lockup at whatever font-size it inherits — i.e. much *smaller*
  *  than before, which is exactly the bug this replaced.
  *
- *  Fluid rather than stepped so it still fits a 320px screen, where a flat
- *  1.5x would run past the edge. Caps at 9rem, which is 1.5x the 6rem the
- *  lockup used to reach at the `xl` breakpoint.
+ *  Fluid rather than stepped so it still fits a 320px screen. Was 1.5x
+ *  (clamp(2.75rem, 12vw, 9rem)); reduced 25% at the owner's request to
+ *  clamp(2.0625rem, 9vw, 6.75rem) — each bound scaled by 0.75.
  * ------------------------------------------------------------------ */
 .logo-hero {
-  font-size: clamp(2.75rem, 12vw, 9rem);
+  font-size: clamp(2.0625rem, 9vw, 6.75rem);
+}
+
+/* ------------------------------------------------------------------ *
+ *  Brand flower trio (components/brand/starburst.tsx StarburstTrio): a
+ *  continuous, very slow clockwise spin, applied per-flower so the three
+ *  never fall into visible sync. `linear infinite` keeps it perfectly
+ *  even — no easing to notice. Governed by the reduced-motion override
+ *  below like every other animation on the site.
+ * ------------------------------------------------------------------ */
+@keyframes brand-spin {
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 /* ------------------------------------------------------------------ *
