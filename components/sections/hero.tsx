@@ -19,17 +19,17 @@ import { BrushStar, BrushBurst, ArrowDoodle } from "@/components/brand/scribble"
  * Landing hero, laid out to match `reference/01-hero/hero-section.png`: the
  * lockup (mark, wordmark, flower trio, tagline, scroll cue) sits as one
  * left-aligned block, centred as a whole in the frame — not each row
- * individually centred, which is what the previous version did. Two big
- * spiky stars (asset page 3) bleed off the top-left and bottom-right
- * corners, two small ones sit upper-right, and a small brush "X" (asset
- * page 2) sits lower-left, matching the reference's five-mark scatter
- * exactly.
+ * individually centred, which is what the previous version did. The big
+ * painterly burst (asset page 1) bleeds off the top-left corner and a clean
+ * spiky star (asset page 3) off the bottom-right, two small stars sit
+ * upper-right, and a small brush "X" (asset page 2) sits lower-left,
+ * matching the reference's five-mark scatter.
  *
- * On top of that base scatter, the painterly burst from asset page 1 and a
+ * On top of that base scatter, a faint second copy of the page-1 burst and a
  * second rough brush star from page 2 bleed off the top-right and lower-left
  * respectively — the same page-1/page-2 vocabulary `PageShell` uses on every
  * other route, brought into the hero too, kept low-opacity so they read as
- * texture rather than competing with the five primary marks.
+ * texture rather than competing with the primary marks.
  *
  * The reference also has blue scribble tangles across the top — deliberately
  * not reproduced (see docs/REFERENCE-ASSETS.md for why: they were the first
@@ -81,10 +81,7 @@ export function Hero() {
         style={reduce ? undefined : { y: slow }}
         className="pointer-events-none absolute inset-0"
       >
-        <Starburst
-          variant="a"
-          className="absolute -left-24 top-[9%] size-48 text-lime/90 sm:-left-28 sm:size-64 md:-left-32 md:top-[10%] md:size-80 lg:-left-36 lg:size-[26rem]"
-        />
+        <BrushBurst className="absolute -left-24 top-[9%] size-56 opacity-90 sm:-left-28 sm:size-72 md:-left-32 md:top-[10%] md:size-96 lg:-left-40 lg:size-[30rem]" />
         <Starburst
           variant="a"
           className="absolute -right-24 bottom-[-8%] size-52 text-lime/90 sm:-right-28 sm:size-72 md:-right-32 md:size-96 lg:-right-40 lg:size-[28rem]"

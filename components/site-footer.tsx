@@ -66,15 +66,14 @@ export function SiteFooter() {
             &copy; {new Date().getFullYear()} {site.name}. All rights reserved.
           </p>
           <p>
-            {siteCredit.line}{" "}
-            <a
-              href={`mailto:${siteCredit.email}`}
-              className="text-cream/60 underline underline-offset-4 transition-colors hover:text-lime"
-            >
-              {siteCredit.name} {siteCredit.email}
-            </a>
-            .
+            {siteCredit.line} {siteCredit.name}
           </p>
+          <a
+            href={`mailto:${siteCredit.email}`}
+            className="w-fit text-cream/60 underline underline-offset-4 transition-colors hover:text-lime"
+          >
+            {siteCredit.email}
+          </a>
         </div>
       </div>
     </footer>

@@ -103,8 +103,8 @@ h1, h2, h3, h4 {
  *  children/stacking contexts, regardless of z-index — so the grain shows,
  *  it just no longer sits in front of anything real.)
  *
- *  40% opacity (was 50%, reduced 20% relative at the owner's request; the
- *  original procedural grain this replaced ran at 35%).
+ *  48% opacity (was 40%, bumped 20% relative at the owner's request;
+ *  the original procedural grain this replaced ran at 35%).
  * ------------------------------------------------------------------ */
 .grain::after {
   content: "";
@@ -112,7 +112,7 @@ h1, h2, h3, h4 {
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  opacity: 0.4;
+  opacity: 0.48;
   mix-blend-mode: overlay;
   background-image: url("/doodles/grain.webp");
   background-repeat: repeat;
