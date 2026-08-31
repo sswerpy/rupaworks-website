@@ -94,6 +94,7 @@ export function ContactForm({
     const body = [
       `${Q.role.label}\n${draft.role}`,
       `${Q.name.label}\n${draft.name}`,
+      `${Q.email.label}\n${draft.email}`,
       `${Q.message.label}\n${draft.message}`,
     ].join("\n\n");
     return `mailto:${contact.email}?subject=${encodeURIComponent(

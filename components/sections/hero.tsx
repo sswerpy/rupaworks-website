@@ -81,7 +81,7 @@ export function Hero() {
         style={reduce ? undefined : { y: slow }}
         className="pointer-events-none absolute inset-0"
       >
-        <BrushBurst className="absolute -left-24 top-[9%] size-56 opacity-90 sm:-left-28 sm:size-72 md:-left-32 md:top-[10%] md:size-96 lg:-left-40 lg:size-[30rem]" />
+        <BrushBurst className="absolute -left-24 top-[9%] size-56 -translate-x-[15%] opacity-90 sm:-left-28 sm:size-72 md:-left-32 md:top-[10%] md:size-96 lg:-left-40 lg:size-[30rem]" />
         <Starburst
           variant="a"
           className="absolute -right-24 bottom-[-8%] size-52 text-lime/90 sm:-right-28 sm:size-72 md:-right-32 md:size-96 lg:-right-40 lg:size-[28rem]"

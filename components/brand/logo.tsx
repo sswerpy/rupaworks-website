@@ -48,7 +48,7 @@ export function Logo({
         // Sized in em so the mark tracks the wordmark at every step. It runs
         // taller than the wordmark and tucks slightly into the "u", matching
         // the proportions of the lockup in the reference.
-        style={{ width: "1.254em", height: "1.254em", marginRight: "-0.07em" }}
+        style={{ width: "1.1913em", height: "1.1913em", marginRight: "-0.07em" }}
         className="shrink-0"
       />
       <svg

@@ -71,7 +71,7 @@ export default async function Image() {
 
         <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={mark} width={106} height={106} alt="" />
+          <img src={mark} width={101} height={101} alt="" />
           <div style={{ display: "flex", fontSize: 96, fontWeight: 700 }}>
             <span style={{ color: LIME }}>upa</span>
             <span style={{ color: CREAM }}>Works</span>
