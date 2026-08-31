@@ -9,7 +9,8 @@
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
     "assets:import": "node scripts/import-assets.mjs",
-    "assets:progressbar": "node scripts/build-progress-bar.mjs"
+    "assets:progressbar": "node scripts/build-progress-bar.mjs",
+    "assets:fundraisers": "node scripts/extract-fundraiser-photos.mjs"
   },
   "dependencies": {
     "framer-motion": "^13.1.1",

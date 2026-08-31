@@ -47,7 +47,12 @@ export function PastEvents() {
     [active],
   );
 
-  const emptyNote = active !== "workshops" ? emptyCategoryNote[active] : null;
+  // Only fall back to the "coming soon" note when a category is genuinely
+  // empty — not just because it isn't "workshops". Both other categories
+  // started this way and are now populated; this keeps the fallback correct
+  // if a category is ever emptied out again.
+  const emptyNote =
+    active !== "workshops" && shown.length === 0 ? emptyCategoryNote[active] : null;
 
   return (
     <section
@@ -130,10 +135,12 @@ export function PastEvents() {
                         />
                         {event.date}
                       </span>
-                      <span className="inline-flex items-center gap-1.5">
-                        <MapPin className="size-4 text-sky" aria-hidden="true" />
-                        {event.location}
-                      </span>
+                      {event.location ? (
+                        <span className="inline-flex items-center gap-1.5">
+                          <MapPin className="size-4 text-sky" aria-hidden="true" />
+                          {event.location}
+                        </span>
+                      ) : null}
                     </div>
                     <p className="text-sm text-cream/80 sm:text-base">{event.description}</p>
                   </div>

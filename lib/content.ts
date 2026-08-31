@@ -11,7 +11,8 @@ export interface RupaEvent {
   title: string;
   /** Display string exactly as written in CONTENT.md, e.g. "01.10.2025" */
   date: string;
-  location: string;
+  /** Omitted (not fabricated) when the source material never stated one. */
+  location?: string;
   description: string;
   category: EventCategory;
   /** Path under /public once real photos are supplied; undefined = placeholder */
@@ -157,6 +158,93 @@ export const events: RupaEvent[] = [
     image: "/photos/sarijadi179-iv.webp",
     imageAlt:
       "Young students and mentors around a table of finished, brightly coloured character drawings.",
+  },
+
+  // Fundraisers — newest first (per RupaWorks: most recent shown highest).
+  {
+    id: "fundraiser-doodle-photobooth-i",
+    title: "Doodle Photobooth I",
+    date: "12.12.2025",
+    description: "Gen-Z's favorite photobooth, but with a fun twist: it's hand drawn!",
+    category: "fundraisers",
+    image: "/photos/fundraiser-doodle-photobooth-i.webp",
+    imageAlt:
+      "A student leaning over a small easel, drawing on it with markers at the doodle photobooth stand.",
+  },
+  {
+    id: "fundraiser-merchandise-booth",
+    title: "Merchandise Booth",
+    date: "12.12.2025",
+    description:
+      "Our team rendered and produced SRMP 11 students' designs into a variety of merchandise.",
+    category: "fundraisers",
+    image: "/photos/fundraiser-merchandise-booth.webp",
+    imageAlt: "A pile of printed character-design stickers on a table.",
+  },
+  {
+    id: "fundraiser-silent-art-auction",
+    title: "Silent Art Auction",
+    date: "08.12.2025",
+    description:
+      "We organized an art auction where the community can place confidential bids on an assortment of works.",
+    category: "fundraisers",
+    image: "/photos/fundraiser-silent-art-auction.webp",
+    imageAlt: "“Silent Artwork Auction by Rupaworks” event poster, December 8-12th.",
+  },
+  {
+    id: "fundraiser-bake-sale-i",
+    title: "Bake Sale I",
+    date: "04.11.2025",
+    description:
+      "To support our service activities, we prepared an assortment of mouth-watering baked goods.",
+    category: "fundraisers",
+    image: "/photos/fundraiser-bake-sale-i.webp",
+    imageAlt: "Students gathered around a table of baked goods for sale.",
+  },
+  {
+    id: "fundraiser-bake-sale-ii",
+    title: "Bake Sale II",
+    date: "04.11.2025",
+    description:
+      "To support our service activities, we prepared an assortment of mouth-watering baked goods.",
+    category: "fundraisers",
+    image: "/photos/fundraiser-bake-sale-ii.webp",
+    imageAlt: "Students gathered around a table of baked goods for sale.",
+  },
+  {
+    id: "fundraiser-slime-booth",
+    title: "Slime Booth Fundraiser",
+    date: "25.09.2025",
+    description:
+      "RupaWorks offered customizable slime to the school community as a way to raise funds.",
+    category: "fundraisers",
+    image: "/photos/fundraiser-slime-booth.webp",
+    imageAlt: "Students mixing colourful slime ingredients in bowls at a table.",
+  },
+  {
+    id: "fundraiser-doodle-photobooth-ii",
+    title: "Doodle Photobooth II",
+    date: "11.02.2025",
+    description:
+      "Gen-Z's favorite photobooth, but with a fun twist: it's hand drawn! This time, Valentine's themed.",
+    category: "fundraisers",
+    image: "/photos/fundraiser-doodle-photobooth-ii.webp",
+    imageAlt:
+      "A hand-drawn cupid doodle pinned up beside a student posing with a peace sign.",
+  },
+
+  // Artist spotlight
+  {
+    id: "artist-spotlight-redmiller-blood",
+    title: "Artist Spotlight: Redmiller Blood",
+    date: "04.11.2025",
+    location: "Bandung Independent School",
+    description:
+      "RupaWorks invited Redmiller Blood (Peter Rhian) to the BIS campus to share about his work as an Indonesian artist. It was an interactive event with a fun QnA that provided insight to what it's like to be an artist.",
+    category: "artist-spotlight",
+    image: "/photos/artist-spotlight-redmiller-blood.webp",
+    imageAlt:
+      "Redmiller Blood speaking into a microphone on stage in front of a row of national flags.",
   },
 ];
 
@@ -327,11 +415,11 @@ export const socials: { label: string; handle?: string; url: string }[] = [
   },
 ];
 
-/** Site credit, shown beside the copyright line in the footer. */
+/** Site credit, shown under the copyright line in the footer. */
 export const siteCredit = {
-  prefix: "Website by",
-  handle: "@nathan.sast",
-  url: "https://www.instagram.com/nathan.sast/",
+  line: "Website designed & developed by",
+  name: "Nathan",
+  email: "nathansastrasumita@gmail.com",
 };
 
 /* ------------------------------------------------------------------ */

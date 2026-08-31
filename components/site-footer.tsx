@@ -61,20 +61,19 @@ export function SiteFooter() {
           </div>
         </div>
 
-        <div className="flex flex-col gap-1 border-t border-cream/10 pt-6 text-sm text-cream/40 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col gap-1 border-t border-cream/10 pt-6 text-sm text-cream/40">
           <p>
-            &copy; {new Date().getFullYear()} {site.name}
+            &copy; {new Date().getFullYear()} {site.name}. All rights reserved.
           </p>
           <p>
-            {siteCredit.prefix}{" "}
+            {siteCredit.line}{" "}
             <a
-              href={siteCredit.url}
-              target="_blank"
-              rel="noopener noreferrer"
+              href={`mailto:${siteCredit.email}`}
               className="text-cream/60 underline underline-offset-4 transition-colors hover:text-lime"
             >
-              {siteCredit.handle}
+              {siteCredit.name} {siteCredit.email}
             </a>
+            .
           </p>
         </div>
       </div>

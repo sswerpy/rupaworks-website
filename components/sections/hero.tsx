@@ -13,16 +13,23 @@ import { hero } from "@/lib/content";
 import { tagline } from "@/components/brand/wordmark-paths";
 import { Logo } from "@/components/brand/logo";
 import { Starburst, StarburstTrio } from "@/components/brand/starburst";
-import { BrushStar, ArrowDoodle } from "@/components/brand/scribble";
+import { BrushStar, BrushBurst, ArrowDoodle } from "@/components/brand/scribble";
 
 /**
  * Landing hero, laid out to match `reference/01-hero/hero-section.png`: the
  * lockup (mark, wordmark, flower trio, tagline, scroll cue) sits as one
  * left-aligned block, centred as a whole in the frame — not each row
  * individually centred, which is what the previous version did. Two big
- * spiky stars bleed off the top-left and bottom-right corners, two small
- * ones sit upper-right, and a small brush "X" sits lower-left, matching the
- * reference's five-mark scatter exactly.
+ * spiky stars (asset page 3) bleed off the top-left and bottom-right
+ * corners, two small ones sit upper-right, and a small brush "X" (asset
+ * page 2) sits lower-left, matching the reference's five-mark scatter
+ * exactly.
+ *
+ * On top of that base scatter, the painterly burst from asset page 1 and a
+ * second rough brush star from page 2 bleed off the top-right and lower-left
+ * respectively — the same page-1/page-2 vocabulary `PageShell` uses on every
+ * other route, brought into the hero too, kept low-opacity so they read as
+ * texture rather than competing with the five primary marks.
  *
  * The reference also has blue scribble tangles across the top — deliberately
  * not reproduced (see docs/REFERENCE-ASSETS.md for why: they were the first
@@ -82,6 +89,7 @@ export function Hero() {
           variant="a"
           className="absolute -right-24 bottom-[-8%] size-52 text-lime/90 sm:-right-28 sm:size-72 md:-right-32 md:size-96 lg:-right-40 lg:size-[28rem]"
         />
+        <BrushBurst className="absolute -right-16 -top-10 size-44 opacity-15 sm:-right-14 sm:-top-12 sm:size-60 md:size-72 lg:-right-10 lg:size-80" />
       </motion.div>
 
       {/* Parallax layer 2 — foreground: two small stars + the brush X */}
@@ -101,6 +109,10 @@ export function Hero() {
         <BrushStar
           mark="star-a"
           className="absolute bottom-[16%] left-[9%] size-12 opacity-85 sm:size-16 lg:size-20"
+        />
+        <BrushStar
+          mark="star-b"
+          className="absolute bottom-[6%] left-[24%] size-8 opacity-45 sm:size-10 lg:size-12"
         />
       </motion.div>
 

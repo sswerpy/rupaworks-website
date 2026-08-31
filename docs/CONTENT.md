@@ -19,7 +19,6 @@ All text content extracted from the current Canva site, ready to drop into data 
 > Click the buttons below to browse a specific category.
 
 **Filter categories:** Workshops / Fundraisers / Artist Spotlight
-(Fundraisers and Artist Spotlight have no confirmed entries yet — ship the filter UI, populate when content arrives.)
 
 ### Workshops
 
@@ -34,6 +33,30 @@ All text content extracted from the current Canva site, ready to drop into data 
 | SDN Sarijadi 179 – Workshop IV | 07.04.2026 | SDN Sarijadi 179 | During this workshop, the RupaWorks team guided students through their final character design project. They came up with unique designs collaboratively and presented their ideas with the rest of the class. |
 
 Each entry has an accompanying photo in `reference/02-past-events/past-events-list-1.png` through `-3.png` (crop individual photos from these composite screenshots).
+
+### Fundraisers
+
+Shown newest first (most recent fundraiser at the top of the list).
+
+| Title | Date | Description |
+|---|---|---|
+| Doodle Photobooth I | 12.12.2025 | Gen-Z's favorite photobooth, but with a fun twist: it's hand drawn! |
+| Merchandise Booth | 12.12.2025 | Our team rendered and produced SRMP 11 students' designs into a variety of merchandise. |
+| Silent Art Auction | 08.12.2025 | We organized an art auction where the community can place confidential bids on an assortment of works. |
+| Bake Sale I | 04.11.2025 | To support our service activities, we prepared an assortment of mouth-watering baked goods. |
+| Bake Sale II | 04.11.2025 | To support our service activities, we prepared an assortment of mouth-watering baked goods. |
+| Slime Booth Fundraiser | 25.09.2025 | RupaWorks offered customizable slime to the school community as a way to raise funds. |
+| Doodle Photobooth II | 11.02.2025 | Gen-Z's favorite photobooth, but with a fun twist: it's hand drawn! This time, Valentine's themed. |
+
+No location was given for any fundraiser entry in the source material, so `location` is left unset on these (the field is optional) rather than guessed. Photos are cropped from `rupaworks assets/fundrasiers1.png`, `fundraisers2.png` and `fundraisers3.png` by `scripts/extract-fundraiser-photos.mjs`.
+
+### Artist Spotlight
+
+| Title | Date | Location | Description |
+|---|---|---|---|
+| Artist Spotlight: Redmiller Blood | 04.11.2025 | Bandung Independent School | RupaWorks invited Redmiller Blood (Peter Rhian) to the BIS campus to share about his work as an Indonesian artist. It was an interactive event with a fun QnA that provided insight to what it's like to be an artist. |
+
+Photo cropped from `rupaworks assets/artistspotlight.png` by `scripts/extract-fundraiser-photos.mjs`.
 
 ## 3. Our Team
 

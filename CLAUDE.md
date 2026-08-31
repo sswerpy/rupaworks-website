@@ -122,7 +122,9 @@ npm run build       # production build (run before every deploy)
 npm run start       # serve the production build
 npm run lint        # eslint
 npm run typecheck   # tsc --noEmit
-npm run assets:import  # install photos from `rupaworks assets/` into public/photos
+npm run assets:import       # install photos from `rupaworks assets/` into public/photos
+npm run assets:progressbar  # rebuild the scroll-progress brush strip from `rupaworks assets/progress bar/`
+npm run assets:fundraisers  # re-crop fundraiser/artist-spotlight card photos into public/photos
 node scripts/shot.mjs <url> mobile desktop   # responsive screenshots + overflow check
 node scripts/extract-brand-vectors.mjs       # re-extract decorative vectors from the asset PDF
 ```

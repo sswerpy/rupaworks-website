@@ -68,7 +68,18 @@ h1, h2, h3, h4 {
 }
 
 /* ------------------------------------------------------------------ *
- *  Grain / noise overlay for navy backgrounds — cheap tiled SVG.
+ *  Grain / noise overlay — the real brand texture, not a procedural
+ *  approximation.
+ *
+ *  Source: `rupaworks assets/rupaworks-grain/noise.png`, cropped and
+ *  compressed to a 180x180 tile by `node scripts/build-grain.mjs` (the
+ *  crop tiles seamlessly — it's stochastic noise, statistically uniform
+ *  across the whole 4000x4000 original).
+ *
+ *  Fixed + inset:0 so it sits over the viewport as one constant layer while
+ *  page content scrolls beneath it — every section on every page gets the
+ *  same overlay for free, without each one needing its own background-image.
+ *  50% opacity per the brand spec (was 35% under the old procedural grain).
  * ------------------------------------------------------------------ */
 .grain::after {
   content: "";
@@ -76,9 +87,11 @@ h1, h2, h3, h4 {
   inset: 0;
   z-index: 40;
   pointer-events: none;
-  opacity: 0.35;
+  opacity: 0.5;
   mix-blend-mode: overlay;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-image: url("/doodles/grain.webp");
+  background-repeat: repeat;
+  background-size: 180px 180px;
 }
 
 /* ------------------------------------------------------------------ *
