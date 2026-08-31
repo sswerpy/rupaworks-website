@@ -86,9 +86,23 @@ h1, h2, h3, h4 {
  *  a noise texture just makes it finer — which is also, separately, the look
  *  that was asked for: many small tiles stacked, not one coarse one.
  *
- *  Fixed + inset:0 so it sits over the viewport as one constant layer while
- *  page content scrolls beneath it — every section on every page gets the
- *  same overlay for free, without each one needing its own background-image.
+ *  Fixed, not absolute: this is meant to read as a stationary property of the
+ *  page background — like a texture printed on the surface behind the
+ *  content — so it stays put in the viewport while the page scrolls past it,
+ *  rather than travelling with the document. (An earlier version used
+ *  `position: absolute` so the grain would scroll with the page; that's the
+ *  opposite of what was wanted — a background belongs to the viewport-facing
+ *  surface, not to a bookmarked point in the document.)
+ *
+ *  What makes it "part of the background" rather than a layer stacked *on
+ *  top* of the page is `z-index: -1`, not the positioning scheme — that
+ *  keeps it behind every real element (cards, photos, text, nav), so it only
+ *  shows in the navy negative space around content instead of blending
+ *  across all of it. (A negative z-index still paints above the body's own
+ *  `background-color` — CSS always paints an element's background before its
+ *  children/stacking contexts, regardless of z-index — so the grain shows,
+ *  it just no longer sits in front of anything real.)
+ *
  *  40% opacity (was 50%, reduced 20% relative at the owner's request; the
  *  original procedural grain this replaced ran at 35%).
  * ------------------------------------------------------------------ */
@@ -96,7 +110,7 @@ h1, h2, h3, h4 {
   content: "";
   position: fixed;
   inset: 0;
-  z-index: 40;
+  z-index: -1;
   pointer-events: none;
   opacity: 0.4;
   mix-blend-mode: overlay;
