@@ -84,8 +84,12 @@ export default function RootLayout({
       <body className="grain flex min-h-full flex-col">
         <script
           type="application/ld+json"
-          // Serialized from a literal defined above — no user input reaches this.
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+          // Serialized from a literal defined above — no user input reaches
+          // this. `<` is still escaped so a stray "</script>" in future
+          // lib/content.ts copy can't break out of the tag.
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
+          }}
         />
         <a
           href="#main"

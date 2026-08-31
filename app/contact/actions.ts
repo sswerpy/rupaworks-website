@@ -40,11 +40,18 @@ export async function submitContact(
   // succeed rather than reporting a block, so there's nothing to tune against.
   if (formData.get("website")) return { ok: true, message: "Thanks — we'll be in touch." };
 
+  // Hard cap before anything else: a direct POST isn't bound by the form's
+  // maxlength, and nothing here needs more than a few KB.
+  const field = (key: string) => String(formData.get(key) ?? "").slice(0, 8000);
+  // Strip CR/LF and other control chars from the single-line fields so they
+  // can't smuggle structure into the email subject / header values.
+  const line = (s: string) => s.replace(/[\u0000-\u001f\u007f]+/g, " ").trim();
+
   const values = {
-    role: String(formData.get("role") ?? ""),
-    name: String(formData.get("name") ?? ""),
-    email: String(formData.get("email") ?? ""),
-    message: String(formData.get("message") ?? ""),
+    role: line(field("role")),
+    name: line(field("name")),
+    email: line(field("email")),
+    message: field("message"),
   };
 
   const errors = validate(values);
