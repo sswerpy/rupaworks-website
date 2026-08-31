@@ -72,14 +72,25 @@ h1, h2, h3, h4 {
  *  approximation.
  *
  *  Source: `rupaworks assets/rupaworks-grain/noise.png`, cropped and
- *  compressed to a 180x180 tile by `node scripts/build-grain.mjs` (the
- *  crop tiles seamlessly — it's stochastic noise, statistically uniform
- *  across the whole 4000x4000 original).
+ *  compressed to a 180x180-*pixel* tile by `node scripts/build-grain.mjs`
+ *  (the crop tiles seamlessly — it's stochastic noise, statistically
+ *  uniform across the whole 4000x4000 original).
+ *
+ *  background-size is set well below that native 180px, and that's
+ *  deliberate, not just "smaller for taste": painted at 180px CSS size, the
+ *  tile is upscaled 2-3x on any HiDPI screen (DPR 2-3 is most phones and
+ *  modern laptops), since the asset has no more pixels to give — every fleck
+ *  doubles or triples in apparent size and reads as a blobby dot instead of
+ *  grain. Painting at 48px keeps the tile *below* native size up to 3x DPR
+ *  (48*3=144 < 180), so the browser only ever downscales it, and downscaling
+ *  a noise texture just makes it finer — which is also, separately, the look
+ *  that was asked for: many small tiles stacked, not one coarse one.
  *
  *  Fixed + inset:0 so it sits over the viewport as one constant layer while
  *  page content scrolls beneath it — every section on every page gets the
  *  same overlay for free, without each one needing its own background-image.
- *  50% opacity per the brand spec (was 35% under the old procedural grain).
+ *  40% opacity (was 50%, reduced 20% relative at the owner's request; the
+ *  original procedural grain this replaced ran at 35%).
  * ------------------------------------------------------------------ */
 .grain::after {
   content: "";
@@ -87,11 +98,11 @@ h1, h2, h3, h4 {
   inset: 0;
   z-index: 40;
   pointer-events: none;
-  opacity: 0.5;
+  opacity: 0.4;
   mix-blend-mode: overlay;
   background-image: url("/doodles/grain.webp");
   background-repeat: repeat;
-  background-size: 180px 180px;
+  background-size: 48px 48px;
 }
 
 /* ------------------------------------------------------------------ *
