@@ -1,17 +1,7 @@
 "use server";
 
 import { contact, site } from "@/lib/content";
-
-export interface ContactState {
-  ok: boolean;
-  message?: string;
-  /** Field-level errors, keyed by input name. */
-  errors?: Partial<Record<"name" | "email" | "message", string>>;
-  /** Echoed back so a failed submit doesn't wipe what was typed. */
-  values?: { role: string; name: string; email: string; message: string };
-}
-
-export const initialContactState: ContactState = { ok: false };
+import type { ContactState } from "./state";
 
 const MAX = { name: 100, email: 200, message: 4000 };
 
@@ -62,8 +52,9 @@ export async function submitContact(
     return { ok: false, errors, values, message: "Please check the fields above." };
   }
 
-  const apiKey = process.env.RESEND_API_KEY;
-  const to = process.env.CONTACT_TO_EMAIL ?? contact.email;
+  const apiKey = process.env.RESEND_API_KEY?.trim();
+  // `||` not `??`: an env var present but empty ("") must still fall back.
+  const to = process.env.CONTACT_TO_EMAIL?.trim() || contact.email;
 
   // No key configured — the form UI already shows the mailto fallback, but a
   // direct POST can still land here. Say so plainly instead of pretending.

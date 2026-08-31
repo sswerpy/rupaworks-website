@@ -5,11 +5,11 @@ import { useFormStatus } from "react-dom";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { Send, Loader2, CheckCircle2, AlertCircle, Mail } from "lucide-react";
 import { contact } from "@/lib/content";
+import { submitContact } from "@/app/contact/actions";
 import {
-  submitContact,
   initialContactState,
   type ContactState,
-} from "@/app/contact/actions";
+} from "@/app/contact/state";
 
 const Q = contact.questions;
 
