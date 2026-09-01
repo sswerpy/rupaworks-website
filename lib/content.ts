@@ -41,7 +41,7 @@ export const site = {
   name: "RupaWorks",
   tagline: "inspiring creative youth.",
   description:
-    "RupaWorks is a Bandung, Indonesia highschool student collective running free art workshops for younger students at partner schools.",
+    "RupaWorks is a youth-led non-profit based in Bandung, aiming to make creative education more accessible.",
   locality: "Bandung",
   country: "Indonesia",
   /** Set NEXT_PUBLIC_SITE_URL in the Vercel project once the domain is final. */
